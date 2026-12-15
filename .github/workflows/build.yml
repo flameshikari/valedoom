@@ -1,37 +1,109 @@
-# Build the firmware on every push and pull request; on a tag like v1.0.0, also publish a release with the image.
-name: build
-on:
-  push:
-  pull_request:
+name: Release VALEDOOM
+
+on: workflow_dispatch
+
+concurrency:
+  group: valedoom-release
+  cancel-in-progress: false
+
 permissions:
-  contents: write                       # (only used to publish a release from a tag)
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.manifest.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           submodules: true
-      - name: The control-processor compiler's 32-bit C library; Pillow for the simulator's screens
-        run: sudo apt-get update && sudo apt-get install -y libc6-i386 python3-pil
-      - uses: actions/cache@v4
+          fetch-tags: true
+          persist-credentials: false
+      - name: Read firmware version
+        id: manifest
+        run: |
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' firmware.json)
+          if git show-ref --verify --quiet "refs/tags/v$version"; then
+            echo "::error::Tag v$version already exists. Update firmware.json before publishing."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: opengp5/fw-build
           key: toolchain-${{ runner.os }}-${{ hashFiles('opengp5/release/setup-toolchain.sh') }}
-      - name: Compilers (pinned, checksum-checked)
-        run: opengp5/release/setup-toolchain.sh
-      - name: Test in the simulator
-        run: ./test.sh
-      - name: Build
-        run: ./build.sh
-      - uses: actions/upload-artifact@v4
+      - name: Prepare simulator and compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libc6-i386
+          opengp5/release/setup-toolchain.sh
+      - name: Test both Freedoom phases and build a test image
+        run: |
+          ./src/build.sh test --freedoom 2
+          ./src/build.sh test --freedoom
+          node --test test/fx-live.mjs
+          ./src/build.sh firmware --freedoom
+      - name: Build the site and six desktop apps
+        run: |
+          ./src/build.sh portable
+          (cd build/portable && sha256sum -c SHA256SUMS)
+          unzip -q build/portable/VALEDOOM-web.zip -d build/web
+          docker buildx build --platform linux/amd64 --target test-site --output type=local,dest=build/web-source .
+          unzip -q build/portable/VALEDOOM-linux-amd64.zip -d build/smoke
+          test "$(build/smoke/VALEDOOM --version)" = "VALEDOOM $(jq -r .version firmware.json)"
+      - name: Test the packaged site
+        run: |
+          (cd src/web && bun install --frozen-lockfile --ignore-scripts)
+          src/web/node_modules/.bin/playwright install --with-deps chromium
+          node --test opengp5/docs/flasher/test/*.test.mjs
+          node test/release.mjs
+          ./src/build.sh test-web
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: firmware
+          name: release
           path: |
-            build/GP-5_*.bin
-            build/sim/*.png
-      - name: Release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+            build/portable/VALEDOOM-*.zip
+            build/portable/SHA256SUMS
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: build/web
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: release
+          path: release
+      - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/GP-5_*.bin --title "$GITHUB_REF_NAME" --generate-notes
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          (cd release && sha256sum -c SHA256SUMS)
+          gh release create "v$VERSION" release/VALEDOOM-*.zip release/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "VALEDOOM $VERSION" --generate-notes
+
+  deploy:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

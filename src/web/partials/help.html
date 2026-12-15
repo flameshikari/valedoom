@@ -1,0 +1,59 @@
+<section>
+  <button type="button" aria-expanded="true" aria-controls="help-quick">Quick Start</button>
+  <div class="drawer" id="help-quick"><div>
+    <p>Drop <strong>DOOM.WAD</strong> or <strong>DOOM2.WAD</strong> anywhere on the page. Drop both and use <strong>Swap</strong> on the disk to switch games.</p>
+    <p>All episodes are selected by default. <strong>Firmware → Settings</strong> lets you choose episodes and a startup screen. Your episode choices are saved for each game.</p>
+    <p>Click <strong>Build</strong> to start the emulator. Already have a compatible VALEDOOM BIN? Drop it on the page to play right away.</p>
+    <p>From <strong>Effects</strong>, click the footswitch to open the main menu. Choose <strong>Levels</strong> to start a map or <strong>Resume</strong> to continue.</p>
+    <aside><strong>Disclaimer</strong><p>Written entirely with AI. Independent of Valeton, id Software and all other companies. No WAD files, proprietary binaries or ROMs are included. Use at your own risk. The author accepts no liability for damage or data loss.</p></aside>
+  </div></div>
+</section>
+<section>
+  <button type="button" aria-expanded="false" aria-controls="help-connecting">Flashing</button>
+  <div class="drawer" id="help-connecting" inert><div>
+    <p>Flashing replaces the firmware on your GP-5. Read the <a href="https://opengp5.github.io/docs/get-started/" target="_blank" rel="noopener">OpenGP5 guide</a> and back up your presets with <a href="https://github.com/OpenGP5/Launchpad" target="_blank" rel="noopener">Launchpad</a> first.</p>
+    <p>Turn down the volume and connect the GP-5 over USB. In Chrome or Edge, choose <strong>Pedal → Connect</strong> and allow MIDI access.</p>
+    <p>Open <strong>Pedal → Flash</strong>, check the firmware details, tick the box and click <strong>Flash Firmware</strong>. Follow the prompts.</p>
+    <p>You can minimize <strong>Flash</strong> while it runs. Keep the tab open and the pedal powered and connected until it restarts.</p>
+    <p>If the display stays black after the update, follow the <a href="https://opengp5.github.io/docs/get-started/recovery/" target="_blank" rel="noopener">USB recovery guide</a>.</p>
+  </div></div>
+</section>
+<section>
+  <button type="button" aria-expanded="false" aria-controls="help-guitar">Controls</button>
+  <div class="drawer" id="help-guitar" inert><div>
+    <p>Plug your guitar into <strong>INPUT</strong> and headphones or an amp into <strong>OUT/PHONES</strong>. Use standard tuning and play one note at a time. Open <strong>Pedal → Controls</strong> for the fretboard diagram.</p>
+    <p>Turn <strong>PARA</strong> to scroll through menus and press it to select. Tap the footswitch to go back.</p>
+    <p>In a level, tap <strong>PARA</strong> to open the map or hold it to walk forward. Tap the footswitch to use a switch, open a door or fire. Hold it to return to the menu.</p>
+    <p>To change a note, pick an action in <strong>Options → Controls</strong>, play the note and press PARA to save. Reusing a note swaps the two actions.</p>
+    <p>The <strong>Guitar</strong> menu has a silent tuner and a metronome. If the pedal misses notes, check the input in <strong>Monitor</strong> and run <strong>Calibration</strong>.</p>
+  </div></div>
+</section>
+<section>
+  <button type="button" aria-expanded="false" aria-controls="help-music">Sound</button>
+  <div class="drawer" id="help-music" inert><div>
+    <p>In <strong>Firmware → Settings</strong>, choose <strong>GeneralUser GS</strong> for built-in samples or <strong>FM Synth</strong> for the instruments in your WAD.</p>
+    <p>For <strong>Roland SC-55mkII</strong> sound, drop the five v1.01 ROMs listed in <strong>Firmware → Synthesizer</strong>. The site selects it automatically once all five are installed.</p>
+    <p>Try different synths and download tracks as WAV files in <strong>Emulator → Jukebox</strong>. To use a synth on the pedal, select it in Settings and rebuild.</p>
+    <p>Building a few episodes? The playlist icon in Settings adds the full soundtrack. In the pedal’s <strong>Jukebox</strong>, select a track to play it and select it again to stop. Set repeat and shuffle in <strong>Options → Jukebox</strong>.</p>
+    <p>In <strong>Guitar → Effects</strong>, press PARA on the effect name, turn to try presets and press again to save. Turn off <strong>Bypass</strong> to hear the effect.</p>
+  </div></div>
+</section>
+<section>
+  <button type="button" aria-expanded="false" aria-controls="help-browser">Data</button>
+  <div class="drawer" id="help-browser" inert><div>
+    <p>The pedal and emulator keep separate saves, settings and stats. Opening the game menu saves your position. Choose <strong>Resume</strong> to continue on the same device.</p>
+    <p>Connect the GP-5 and open <strong>Pedal → Data</strong>. <strong>Export JSON</strong> backs up stats, settings and guitar controls. <strong>Import JSON</strong> lets you review a backup before restoring it. Saved games stay on the pedal.</p>
+    <p><strong>Firmware → History</strong> lists builds saved in this browser. Click a row to load a build and its settings, or use the download icon to save a BIN.</p>
+    <p><strong>Options → Reset</strong> clears progress, stats and settings for both games. The trash icon in <strong>Pedal → Data</strong> resets only the pedal. <strong>Reset all</strong> in Firmware Settings clears local browser data, including WADs, ROMs and builds.</p>
+  </div></div>
+</section>
+<section>
+  <button type="button" aria-expanded="false" aria-controls="help-emulator">Emulator</button>
+  <div class="drawer" id="help-emulator" inert><div>
+    <p>Click the display to zoom in. Scroll over a knob to turn it, click <strong>PARA</strong> to select or double-click <strong>VOL</strong> to mute.</p>
+    <p>Choose your keyboard layout in <strong>Emulator → Controls</strong>. <strong>Modern</strong> uses W and S to browse menus, Space to select and Tab to go back. <strong>Vanilla</strong> uses the classic DOOM keys.</p>
+    <p>Choose <strong>TAS</strong> in the game menu to watch a speedrun without changing your saves or stats. Turn PARA for 1× to 3× playback, press to skip a level or tap the footswitch to exit.</p>
+    <p><strong>Screenshot</strong> saves a PNG. Click <strong>Record</strong> to capture video with sound and click again to save it.</p>
+    <p>The <a href="https://github.com/flameshikari/valedoom/releases/latest" target="_blank" rel="noopener">desktop app</a> also runs the emulator. If the app can’t connect to the pedal, choose <strong>Help → Open in browser</strong> and leave the app running.</p>
+  </div></div>
+</section>

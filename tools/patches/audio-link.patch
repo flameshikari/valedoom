@@ -1,0 +1,185 @@
+--- a/hal/spis.h
++++ b/hal/spis.h
+@@ -9,6 +9,7 @@
+ void gp5_spis_start(const void *tx, void *rx, uint32_t n);   /* arm one exchange of n bytes each way */
+ void gp5_spis_clear_flags(void);                             /* both channels' DMA flags, nothing else */
+ int  gp5_spis_done(void);                                    /* both channels finished: 1 (and the slave's DMA requests off) */
++unsigned gp5_spis_pause(void);              /* stop DMA without changing pins, return RX/TX done flags */
+ void gp5_spis_release(void);                 /* stop; pins A20..A23 back as they were */
+ void gp5_spis_rearm(const void *tx, void *rx, uint32_t n);   /* clear the flags and arm the next exchange */
+ int  gp5_spis_cs_idle(void);                                 /* 1 between exchanges (chip select high) */
+--- a/hal/spis.c
++++ b/hal/spis.c
+@@ -47,7 +47,7 @@
+     W(CH(CH_TX) + 0x18) = SPIS_TXD;
+     W(CH(CH_TX) + 0x1C) = 0x700u;
+     W(SPIS_CLR) |= 0xFu;
+-    W(DMA_EN) |= (1u << CH_RX) | (1u << CH_TX);
++    /* Leave both channels disabled until start has assigned nonzero lengths. */
+ }
+ 
+ /* A channel only (re)starts when its enable bit goes from 0 to 1: switch each one off before giving it a new buffer
+@@ -91,12 +91,18 @@
+     gp5_spis_start(tx, rx, n);
+ }
+ 
+-/* Stop the slave (DMA requests off, both channels off) and give A20..A23 back their earlier function: the factory
+- * loader needs A22 as the board control output it was, or its update session gives up. */
+-void gp5_spis_release(void)
++/* Quiesce both channels before the control core clears their buffers. */
++unsigned gp5_spis_pause(void)
+ {
+     W(SPIS_CTRL) &= ~0x60u;
+     W(DMA_EN) &= ~((1u << CH_RX) | (1u << CH_TX));
++    return (W(CH(CH_RX) + 0x1C) & 1u) | ((W(CH(CH_TX) + 0x1C) & 1u) << 1);
++}
++
++/* Only the factory loader needs A22 restored to its earlier function. */
++void gp5_spis_release(void)
++{
++    gp5_spis_pause();
+     if (mux_saved) { W(PIN_MUX) = mux_before; W(A_IE) = (W(A_IE) & ~CS_BIT) | ie_before; }
+ }
+ 
+--- a/audio_link.c
++++ b/audio_link.c
+@@ -34,7 +34,8 @@
+ static int32_t rx[2][BUFW] __attribute__((aligned(32)));
+ static int32_t tx[2][BUFW] __attribute__((aligned(32)));
+ static int32_t in_copy[LINK_T];
+-static unsigned cur, waiting, started, resync;   /* resync: the last frame had no sync word: arm in the gap */
++static volatile unsigned waiting;
++static unsigned cur, started, resync;   /* resync: the last frame had no sync word: arm in the gap */
+ volatile uint32_t gp5_link_t_in, gp5_link_t_out;     /* cycle counter at the handler's last start / end (bt/ble.c) */
+ volatile uint32_t gp5_link_cycles, gp5_link_worst;   /* the firmware's on_block: cycles last block, worst (7E 14) */
+ volatile uint32_t gp5_link_total, gp5_link_total_worst; /* the whole handler (on_block, USB audio, the tuner) (7E 14, 1.2) */
+@@ -91,7 +92,9 @@
+ static uint32_t lk_prev, lk_early_seen;
+ #define LK_BLOCK (GP5_CTL_MHZ * 1000000u / GP5_SAMPLE_RATE * 64u)
+ 
+-void gp5_link_irq(void)
++/* Called with IRQ13 masked or from the IRQ itself. Both channel done
++ * flags have been observed and peripheral DMA requests are off. */
++static void link_complete(void)
+ {
+     unsigned k = cur;
+     lk_ev_t ev;
+@@ -99,12 +102,6 @@
+ #ifdef GP5_USB_AUDIO
+     uint32_t t0 = __nds32__mfsr(NDS32_SR_PFMC0);             /* a fixed time after the DSP's block: USB audio's clock */
+ #endif
+-    if (!gp5_spis_done()) {                                   /* receive done before send: comes again */
+-        gp5_link_early++;
+-        /* never finishing would keep this interrupt firing and starve everything else (USB too): give up */
+-        if (++waiting > 100000u) { gp5_irq_disable(GP5_IRQ_SPIS_DMA); gp5_link_failed = 1; }
+-        return;
+-    }
+     waiting = 0;
+     cur ^= 1u;
+     ev.dt = gp5_link_t_in - lk_prev; lk_prev = gp5_link_t_in;
+@@ -165,6 +162,30 @@
+     if (gp5_link_total > gp5_link_total_worst && gp5_link_blocks > 100u) gp5_link_total_worst = gp5_link_total;
+ }
+ 
++void gp5_link_irq(void)
++{
++    /* IRQ13 belongs to RX only. If TX trails RX, a second edge is not
++     * guaranteed. Wait briefly here, never spin indefinitely in the ISR. */
++    for (unsigned i = 0; i < 64; i++) {
++        if (gp5_spis_done()) {
++            gp5_link_failed = 0;
++            link_complete();
++            return;
++        }
++    }
++    gp5_link_early++;
++    if (++waiting >= 8) {
++        gp5_irq_disable(GP5_IRQ_SPIS_DMA);
++        gp5_link_failed = 1;
++    }
++}
++
++static void clear_dma_pending(void)
++{
++    __nds32__mtsr(1u << GP5_IRQ_SPIS_DMA, NDS32_SR_INT_PEND2);
++    __nds32__dsb();
++}
++
+ static void link_arm(void)                         /* (re)start the exchanges from a clean state */
+ {
+     unsigned i;
+@@ -176,4 +197,5 @@
+     cur = 0; waiting = 0; resync = 0; gp5_link_failed = 0;
+     gp5_spis_init();
++    clear_dma_pending();
+     /* Lowest priority: a heavy on_block() can take most of a block, and the 1 ms tick (0) and the DSP link's
+      * receive (2, a 4-byte FIFO that overruns after ~80 us) must be able to interrupt it. The handler re-arms
+@@ -202,7 +224,7 @@
+ uint32_t gp5_link_restarts;
+ void gp5_link_check(void)
+ {
+-    static uint32_t seen, since;
++    static uint32_t seen, since, recovered;
+     uint32_t now = gp5_ms(), b = gp5_link_blocks;
+     if (!started) return;
+     if (lk_state == 2) {                            /* the diagnostics' ring, frozen around a run of lost frames */
+@@ -221,20 +243,43 @@
+         }
+         lk_bad = 0; lk_state = 0;                   /* record again (logged at most 4 times) */
+     }
+-    if (b != seen || !since) { seen = b; since = now ? now : 1u; return; }
+-    if (now - since < LINK_STALL_MS) return;
++    if (b != seen || !since) { seen = b; since = now; return; }
++    /* After two missed block times, service completed DMA directly.
++     * Keep polling until an actual IRQ takes over. A timeout only resets
++     * the channels when their data really is incomplete. */
++    if (!gp5_link_failed && now - since < 3u) return;
++    gp5_irq_disable(GP5_IRQ_SPIS_DMA);
++    __nds32__dsb();
++    if (b != gp5_link_blocks) { gp5_irq_enable(GP5_IRQ_SPIS_DMA); return; }
++    if (gp5_spis_done()) {
++        clear_dma_pending();
++        resync = 1;
++        gp5_link_failed = 1;
++        link_complete();
++        gp5_irq_enable(GP5_IRQ_SPIS_DMA);
++        if (++recovered == 1) gp5_log("audio link: recovered missed DMA at block %u", (unsigned)b);
++        return;
++    }
++    if (now - since < LINK_STALL_MS) {
++        if (!gp5_link_failed || !waiting) gp5_irq_enable(GP5_IRQ_SPIS_DMA);
++        return;
++    }
+     gp5_link_restarts++;
+-    if (gp5_link_restarts & 1u) {                   /* first: clear the DMA flags and let the channels run on (a channel
+-                                                     * stopped with done + error comes back from this; arming afresh
+-                                                     * ran into the same state again, 2026-11-23) */
++    /* Keep the 50 ms hard restart for a plain stall. For a latched channel error
++     * try the platform's flag-only recovery first (status 5 or error flag). */
++    if ((gp5_link_restarts & 1u) && ((gp5_spis_ch_status(0) | gp5_spis_ch_status(1)) & 0x404u)) {
+         gp5_spis_clear_flags();
++        clear_dma_pending();
++        waiting = 0;
++        gp5_irq_enable(GP5_IRQ_SPIS_DMA);
+         seen = gp5_link_blocks; since = gp5_ms() ? gp5_ms() : 1u;
+         return;
+     }
+-    if (gp5_link_restarts <= 10u)
+-        gp5_log("audio link: no exchange for %u ms (%u so far, %s, %u waits, %u lost): starting it again",
++    unsigned done = gp5_spis_pause();
++    if (gp5_link_restarts <= 5u)
++        gp5_log("audio link: restart after %u ms (%u blocks, %s, %u waits, %u lost, DMA %u)",
+                 (unsigned)(now - since), (unsigned)b, gp5_link_failed ? "handler gave up" : "no interrupt",
+-                (unsigned)gp5_link_early, (unsigned)gp5_link_lost);
++                (unsigned)gp5_link_early, (unsigned)gp5_link_lost, done);
+     link_arm();
+     seen = gp5_link_blocks; since = gp5_ms() ? gp5_ms() : 1u;
+ }
+@@ -244,6 +289,7 @@
+ void gp5_link_stop(void)
+ {
+     gp5_irq_disable(GP5_IRQ_SPIS_DMA);
++    started = 0;
+     gp5_spis_release();
+ }
+ 

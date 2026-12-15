@@ -1,11 +1,13 @@
 {
-  "id": "my-effect",
-  "name": "My Effect",
-  "version": "0.1.0",
-  "author": "your name",
-  "url": "https://github.com/you/my-effect",
-  "licence": "MIT",
-  "description": "An overdrive: drive, tone and level, four presets.",
-  "platform": "0.8",
-  "presets": 4
+  "id": "valedoom",
+  "name": "VALEDOOM",
+  "version": "1.0.0",
+  "author": "flameshikari",
+  "url": "https://github.com/flameshikari/valedoom",
+  "licence": "MIT-0. Game and audio assets separately licensed.",
+  "description": "Play DOOM and DOOM II on the Valeton GP-5 using your guitar as the controller.",
+  "platform": "1.2",
+  "usb_audio": false,
+  "audio": { "sample_rate": 48000, "link_words": 248, "link_early": true },
+  "control": { "mhz": 320 }
 }

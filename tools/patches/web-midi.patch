@@ -1,0 +1,65 @@
+--- webmidi.js
++++ webmidi.js
+@@ -7,7 +7,13 @@
+   const access = await navigator.requestMIDIAccess({ sysex: true });
+-  const live = (map) => [...map.values()].filter((p) => p.state === "connected");
++  const live = (map) => [...map.values()].filter((p) => p.state === "connected" && !/bluetooth/i.test(p.name));
+ 
++  const opened = new Set();
+   return {
++    async disconnect() {
++      const owned = Array.from(opened);
++      opened.clear();
++      await Promise.allSettled(owned.map(port => port.close()));
++    },
+     async names() {
+       const bases = new Set(live(access.inputs).map((p) => portBase(p.name)));
+       return live(access.outputs).map((p) => p.name).filter((n) => bases.has(portBase(n)));
+@@ -24,12 +30,36 @@
+         if (ev.data[0] !== 0xF0) return;                       // notes and controllers from the pedal: not ours
+         if (waiter) { const w = waiter; waiter = null; w(ev.data); } else queue.push(ev.data);
+       };
++      // A reconnected port may have the same name. Never let a transaction
++      // started before a disconnect continue on the replacement device.
++      let closed = false;
++      const close = () => {
++        closed = true;
++        inp.removeEventListener("midimessage", onMessage);
++        inp.removeEventListener("statechange", check);
++        out.removeEventListener("statechange", check);
++        queue.length = 0;
++        if (waiter) { const w = waiter; waiter = null; w(null); }
++      };
++      const check = () => {
++        if (inp.state !== "connected" || out.state !== "connected") close();
++      };
++      inp.addEventListener("statechange", check);
++      out.addEventListener("statechange", check);
+       inp.addEventListener("midimessage", onMessage);
+-      await Promise.all([out.open(), inp.open()]);
++      opened.add(out);
++      opened.add(inp);
++      try { await Promise.all([out.open(), inp.open()]); }
++      catch (error) { close(); throw error; }
+       return {
+         bluetooth: extra > 0,                                   // the pedal over Bluetooth MIDI (OpenGP5 1.0)
+-        async send(bytes) { out.send(Array.from(bytes)); },
++        async send(bytes) {
++          check();
++          if (closed) throw Error("MIDI port disconnected.");
++          out.send(Array.from(bytes));
++        },
+         recv(timeout) {
++          if (closed) return Promise.resolve(null);
+           if (queue.length) return Promise.resolve(queue.shift());
+           return new Promise((resolve) => {
+             const t = setTimeout(() => { waiter = null; resolve(null); }, timeout + extra);
+@@ -37,7 +67,7 @@
+           });
+         },
+         flush() { queue.length = 0; },
+-        async close() { inp.removeEventListener("midimessage", onMessage); },
++        async close() { close(); },
+       };
+     },
+   };

@@ -1,0 +1,151 @@
+--- a/gp5_tuner.c
++++ b/gp5_tuner.c
+@@ -18,10 +18,7 @@
+  * 57 Hz up at 48 kHz: no bass, not even a low A there (found by matthiasb85), and a fading note read flat. */
+ #include <stdint.h>
+ #include "gp5_firmware.h"
+-#include "gp5_font.h"
+ #include "gp5_tuner.h"
+-#include "fonts/tuner_40.h"
+-#include "fonts/tuner_16.h"
+ 
+ #define FS ((float)GP5_SAMPLE_RATE / 8.0f)  /* the rate the pitch is found at */
+ #define RING 1024u                        /* at twice FS (a power of 2, at least TAKE, and room to write while we copy) */
+@@ -279,105 +276,36 @@
+     t_pend = hz;
+ }
+ 
+-/* ---- the screen and the LEDs ---- */
+-#define BLACK 0x000000u
+-#define GREY  0x707070u
+-#define GREEN 0x40E070u
+-#define AMBER 0xFFB030u
+-#define IN_TUNE 3                         /* cents either way */
+-#define BAND_H 4u                         /* text is drawn in bands of 4 rows, at most 56 pixels wide (on the stack) */
+-#define BAND_W 56u
+-#define NOTE_X 52u                        /* the note: 56 pixels, centred */
+-#define NOTE_Y 8u
+-#define CENTS_X 116u                      /* the cents: 40 pixels, right-aligned */
+-#define METER_Y 64u
+-#define METER_H 12u
+-
+-static const char *const NAMES[12] = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
+-
+-/* s in w x f->h pixels at sx, sy on the screen: black behind it, x = where the text starts in that box */
+-static void text(unsigned sx, unsigned sy, unsigned w, int x, const gp5_font_t *f, const char *s, uint32_t fg)
+-{
+-    uint16_t band[BAND_W * BAND_H], bg = gp5_color(BLACK);
+-    unsigned y0, i;
+-    for (y0 = 0; y0 < f->h; y0 += BAND_H) {
+-        unsigned h = f->h - y0 < BAND_H ? f->h - y0 : BAND_H;
+-        for (i = 0; i < w * h; i++) band[i] = bg;
+-        if (*s) gp5_draw_text(band, w, h, x, -(int)y0, f, s, fg);
+-        gp5_blit(sx, sy + y0, w, h, band);
+-    }
+-}
+-
+-static int shown_note = -2, shown_cents = 999, shown_sound = -1;
+-
++/* The firmware draws the meter and sets the ring from the same reading. */
++extern uint32_t tuning_led(void);
++
++extern int draw_tuning(float hz, int note, int cents, int first);
+ int gp5_tuner_draw(int force)
+ {
+-    int note = -1, c = 0;
+-    char s[5];
+-    uint32_t colour;
+-    if (t_hz > 0) { float fc; gp5_tuner_note(t_hz, &note, &fc); c = (int)(fc < 0 ? fc - 0.5f : fc + 0.5f); }
+-    if (force) {
+-        uint16_t row[GP5_SCREEN_W], bg = gp5_color(BLACK);
+-        unsigned i;
+-        for (i = 0; i < GP5_SCREEN_W; i++) row[i] = bg;
+-        for (i = 0; i < GP5_SCREEN_H; i++) gp5_blit(0, i, GP5_SCREEN_W, 1, row);
+-        text(2, 2, 50, 0, &gp5_font_tuner_16, "TUNER", GREY);   /* (50 pixels: it was cut at 48 before 1.2) */
+-        shown_note = -2; shown_cents = 999; shown_sound = -1;
+-    }
+-    {   /* (1.2) what is heard, under TUNER, left of the note: MUTE, or THRU (the guitar or the firmware's sound) */
+-        int thru = t_sound == 1u || t_sound == 2u;
+-        if (thru != shown_sound) {
+-            shown_sound = thru;
+-            text(2, 30, 50, 0, &gp5_font_tuner_16, thru ? "THRU" : "MUTE", thru ? 0xC0C0C0u : AMBER);
+-        }
+-    }
+-    if (note == shown_note && (note < 0 || c == shown_cents)) return 0;
+-    colour = c >= -IN_TUNE && c <= IN_TUNE ? GREEN : AMBER;
+-    if (note != shown_note) {
+-        const char *n = note < 0 ? "-" : NAMES[note];
+-        text(NOTE_X, NOTE_Y, BAND_W, ((int)BAND_W - gp5_text_width(&gp5_font_tuner_40, n)) / 2, &gp5_font_tuner_40, n,
+-             note < 0 ? GREY : 0xFFFFFFu);
+-    }
+-    {   /* the cents: +12, -3, 0 */
+-        int a = c < 0 ? -c : c, k = 0;
+-        if (note >= 0) {
+-            if (c) s[k++] = c > 0 ? '+' : '-';
+-            if (a >= 10) s[k++] = (char)('0' + a / 10);
+-            s[k++] = (char)('0' + a % 10);
+-        }
+-        s[k] = 0;
+-        text(CENTS_X, 2, 40, 40 - gp5_text_width(&gp5_font_tuner_16, s), &gp5_font_tuner_16, s, colour);
+-    }
+-    {   /* the meter: -50 .. +50 cents across 141 pixels, a mark every 10, the needle where the pitch is */
+-        uint16_t row[GP5_SCREEN_W], bg = gp5_color(BLACK), mk = gp5_color(0x404040u), ctr = gp5_color(0xC0C0C0u),
+-                 nd = gp5_color(colour);
+-        unsigned y, x;
+-        int at = note < 0 ? -100 : 80 + c * 7 / 5;
+-        for (y = 0; y < METER_H; y++) {
+-            for (x = 0; x < GP5_SCREEN_W; x++) {
+-                int d = (int)x - 80;
+-                uint16_t p = bg;
+-                if (d >= -70 && d <= 70 && d % 14 == 0 && y >= 3u && y < METER_H - 3u) p = mk;
+-                if (d == 0) p = ctr;
+-                if ((int)x >= at - 2 && (int)x <= at + 2) p = nd;
+-                row[x] = p;
+-            }
+-            gp5_blit(0, METER_Y + y, GP5_SCREEN_W, 1, row);
+-        }
+-    }
+-    shown_note = note; shown_cents = c;
+-    return 0;
++    /* Snapshot one reading for the full sweep. Each pass draws one strip
++     * so USB and the audio link can run between display transfers. */
++    static uint32_t last;
++    static float hz;
++    static int more, note, cents;
++    int first = force || !more;
++    if (first) {
++        uint32_t now = gp5_ms();
++        float value = 0;
++        if (!force && now - last < EVERY_MS) return 0;
++        last = now;
++        hz = t_hz;
++        note = -1;
++        if (hz > 0) gp5_tuner_note(hz, &note, &value);
++        cents = (int)(value < 0 ? value - 0.5f : value + 0.5f);
++    }
++    more = draw_tuning(hz, note, cents, first);
++    return more;
+ }
+ 
+ uint32_t gp5_tuner_led(void)
+ {
+-    int note, c;
+-    float fc;
+-    if (t_hz <= 0) return GP5_LED(0, 6, 10);                   /* listening */
+-    gp5_tuner_note(t_hz, &note, &fc);
+-    c = (int)(fc < 0 ? -fc : fc);
+-    return c <= IN_TUNE ? GP5_LED(0, 32, 0) : GP5_LED(32, 6, 0);
++    return t_hz > 0 ? tuning_led() : GP5_LED(0, 6, 10);
+ }
+ 
+ int gp5_tuner_input(unsigned which, int down)
+ {
+@@ -385,6 +313,8 @@
+     if (down) {
+         if (!t_shown) { own[which] = 0; return 0; }
+         own[which] = 1;
++        extern int finish_binding(int confirm);
++        if (finish_binding(which == 1)) return 1;
+         t_shown = 0;
+         return 1;
+     }

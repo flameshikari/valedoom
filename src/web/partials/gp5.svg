@@ -1,0 +1,199 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 1161" text-rendering="geometricPrecision" shape-rendering="geometricPrecision" class="enclosure" role="img" aria-label="Valeton GP-5 pedal" focusable="false">
+  <defs>
+    <linearGradient id="lp-body-1" x2=".85" y2="1">
+      <stop offset="0" stop-color="var(--plastic-light,#454447)"/>
+      <stop offset=".48" stop-color="var(--plastic,#262628)"/>
+      <stop offset="1" stop-color="var(--plastic-dark,#171719)"/>
+    </linearGradient>
+    <path id="lp-shell" vector-effect="non-scaling-stroke" d="M154 46H487c43 0 69 31 69 77l1 989c0 53-20 82-55 82H146c-37 0-58-30-58-82V124c0-47 26-78 66-78z"/>
+    <pattern id="lp-grain" width="192" height="192" patternUnits="userSpaceOnUse">
+      <image width="192" height="192"/>
+    </pattern>
+    <linearGradient id="lp-chrome-v-1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f7"/>
+      <stop offset=".45" stop-color="#a9b1b6"/>
+      <stop offset=".55" stop-color="#d9dee1"/>
+      <stop offset="1" stop-color="#7d868c"/>
+    </linearGradient>
+    <linearGradient id="lp-chrome-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f8f9"/>
+      <stop offset=".5" stop-color="#b5bcc1"/>
+      <stop offset="1" stop-color="#eef1f2"/>
+    </linearGradient>
+    <radialGradient id="lp-knob-top-1" cx=".35" cy=".3" r=".9">
+      <stop offset="0" stop-color="#fff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+    </radialGradient>
+    <radialGradient id="lp-ring-1" cx=".5" cy=".5" r=".5">
+      <stop offset=".74" stop-color="#f3764f" stop-opacity=".25"/>
+      <stop offset=".88" stop-color="#f3764f" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#f3764f" stop-opacity=".55"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(-56.25 -39.815)">
+    <g transform="translate(88 642)">
+      <rect x="-20" y="-54" width="21" height="108" rx="2" fill="#1d2126"/>
+      <path transform="translate(2 0)" d="M-16-63h-8l-9 15V48l9 15h8l4-15V-48z" fill="url(#lp-chrome-v-1)" stroke="#2a2f35" stroke-width="1.5"/>
+      <path transform="translate(1 0)" d="M-9-72C-5.689-72-3-69.311-3-66V66C-3 69.311-5.689 72-9 72S-15 69.311-15 66V-66C-15-69.311-12.311-72-9-72z" fill="url(#lp-chrome-v-1)" stroke="#2a2f35" stroke-width="1.5"/>
+    </g>
+    <g transform="matrix(-1 0 0 1 556 472)">
+      <rect x="-20" y="-54" width="21" height="108" rx="2" fill="#1d2126"/>
+      <path transform="translate(2 0)" d="M-16-63h-8l-9 15V48l9 15h8l4-15V-48z" fill="url(#lp-chrome-v-1)" stroke="#2a2f35" stroke-width="1.5"/>
+      <path transform="translate(1 0)" d="M-9-72C-5.689-72-3-69.311-3-66V66C-3 69.311-5.689 72-9 72S-15 69.311-15 66V-66C-15-69.311-12.311-72-9-72z" fill="url(#lp-chrome-v-1)" stroke="#2a2f35" stroke-width="1.5"/>
+    </g>
+    <use href="#lp-shell" fill="url(#lp-body-1)"/>
+    <use href="#lp-shell" fill="url(#lp-grain)"/>
+    <use href="#lp-shell" fill="none" stroke="var(--menu-border,#555354)"/>
+    <text x="290" y="94" style="font-family:Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.06em;fill:#dfe3e6;font-size:28px">USB</text>
+    <text x="244" y="125" style="font-family:Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.06em;fill:#dfe3e6;font-size:27px">9V</text>
+    <g fill="none" stroke="#dfe3e6" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="312" cy="115" r="10"/>
+      <path d="M307 115h10m-5-5v10m10-5h13m18-9C351.148 104.699 348.939 104 346.675 104 340.641 104 335.675 108.966 335.675 115S340.641 126 346.675 126C348.939 126 351.148 125.301 353 124m-6-9h23"/>
+      <circle cx="380" cy="115" r="10"/>
+      <path d="M375 115h10"/>
+    </g>
+    <circle cx="347" cy="115" r="3" fill="#dfe3e6"/>
+    <g transform="translate(209 221)">
+      <circle r="95" fill="#121316"/>
+      <g stroke="#26282d" stroke-width="3.2" stroke-linecap="round">
+        <path d="M82 0H94"/>
+        <path d="M81.3 10.7l11.9 1.6"/>
+        <path d="M79.2 21.2l11.6 3.1"/>
+        <path d="M75.8 31.4l11 4.6"/>
+        <path d="M71 41l10.4 6"/>
+        <path d="M65.1 49.9l9.5 7.3"/>
+        <path d="M58 58l8.5 8.5"/>
+        <path d="M49.9 65.1l7.3 9.5"/>
+        <path d="M41 71l6 10.4"/>
+        <path d="M31.4 75.8l4.6 11"/>
+        <path d="M21.2 79.2l3.1 11.6"/>
+        <path d="M10.7 81.3l1.6 11.9"/>
+        <path d="M0 82V94"/>
+        <path d="M-10.7 81.3-12.3 93.2"/>
+        <path d="M-21.2 79.2-24.3 90.8"/>
+        <path d="M-31.4 75.8-36 86.8"/>
+        <path d="M-41 71-47 81.4"/>
+        <path d="M-49.9 65.1l-7.3 9.5"/>
+        <path d="M-58 58l-8.5 8.5"/>
+        <path d="M-65.1 49.9l-9.5 7.3"/>
+        <path d="M-71 41-81.4 47"/>
+        <path d="M-75.8 31.4-86.8 36"/>
+        <path d="M-79.2 21.2-90.8 24.3"/>
+        <path d="M-81.3 10.7-93.2 12.3"/>
+        <path d="M-82 0H-94"/>
+        <path d="M-81.3-10.7-93.2-12.3"/>
+        <path d="M-79.2-21.2-90.8-24.3"/>
+        <path d="M-75.8-31.4-86.8-36"/>
+        <path d="M-71-41-81.4-47"/>
+        <path d="M-65.1-49.9l-9.5-7.3"/>
+        <path d="M-58-58l-8.5-8.5"/>
+        <path d="M-49.9-65.1l-7.3-9.5"/>
+        <path d="M-41-71-47-81.4"/>
+        <path d="M-31.4-75.8-36-86.8"/>
+        <path d="M-21.2-79.2-24.3-90.8"/>
+        <path d="M-10.7-81.3-12.3-93.2"/>
+        <path d="M0-82V-94"/>
+        <path d="M10.7-81.3l1.6-11.9"/>
+        <path d="M21.2-79.2l3.1-11.6"/>
+        <path d="M31.4-75.8l4.6-11"/>
+        <path d="M41-71l6-10.4"/>
+        <path d="M49.9-65.1l7.3-9.5"/>
+        <path d="M58-58l8.5-8.5"/>
+        <path d="M65.1-49.9l9.5-7.3"/>
+        <path d="M71-41l10.4-6"/>
+        <path d="M75.8-31.4l11-4.6"/>
+        <path d="M79.2-21.2l11.6-3.1"/>
+        <path d="M81.3-10.7l11.9-1.6"/>
+      </g>
+      <circle r="80" fill="#1a1b1f"/>
+      <circle r="80" fill="url(#lp-knob-top-1)"/>
+      <circle r="79" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
+      
+      <circle r="95" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+    </g>
+    <g transform="translate(433 219)">
+      <g class="para-knob">
+        <circle r="95" fill="#121316"/>
+        <g stroke="#26282d" stroke-width="3.2" stroke-linecap="round">
+          <path d="M82 0H94"/>
+          <path d="M81.3 10.7l11.9 1.6"/>
+          <path d="M79.2 21.2l11.6 3.1"/>
+          <path d="M75.8 31.4l11 4.6"/>
+          <path d="M71 41l10.4 6"/>
+          <path d="M65.1 49.9l9.5 7.3"/>
+          <path d="M58 58l8.5 8.5"/>
+          <path d="M49.9 65.1l7.3 9.5"/>
+          <path d="M41 71l6 10.4"/>
+          <path d="M31.4 75.8l4.6 11"/>
+          <path d="M21.2 79.2l3.1 11.6"/>
+          <path d="M10.7 81.3l1.6 11.9"/>
+          <path d="M0 82V94"/>
+          <path d="M-10.7 81.3-12.3 93.2"/>
+          <path d="M-21.2 79.2-24.3 90.8"/>
+          <path d="M-31.4 75.8-36 86.8"/>
+          <path d="M-41 71-47 81.4"/>
+          <path d="M-49.9 65.1l-7.3 9.5"/>
+          <path d="M-58 58l-8.5 8.5"/>
+          <path d="M-65.1 49.9l-9.5 7.3"/>
+          <path d="M-71 41-81.4 47"/>
+          <path d="M-75.8 31.4-86.8 36"/>
+          <path d="M-79.2 21.2-90.8 24.3"/>
+          <path d="M-81.3 10.7-93.2 12.3"/>
+          <path d="M-82 0H-94"/>
+          <path d="M-81.3-10.7-93.2-12.3"/>
+          <path d="M-79.2-21.2-90.8-24.3"/>
+          <path d="M-75.8-31.4-86.8-36"/>
+          <path d="M-71-41-81.4-47"/>
+          <path d="M-65.1-49.9l-9.5-7.3"/>
+          <path d="M-58-58l-8.5-8.5"/>
+          <path d="M-49.9-65.1l-7.3-9.5"/>
+          <path d="M-41-71-47-81.4"/>
+          <path d="M-31.4-75.8-36-86.8"/>
+          <path d="M-21.2-79.2-24.3-90.8"/>
+          <path d="M-10.7-81.3-12.3-93.2"/>
+          <path d="M0-82V-94"/>
+          <path d="M10.7-81.3l1.6-11.9"/>
+          <path d="M21.2-79.2l3.1-11.6"/>
+          <path d="M31.4-75.8l4.6-11"/>
+          <path d="M41-71l6-10.4"/>
+          <path d="M49.9-65.1l7.3-9.5"/>
+          <path d="M58-58l8.5-8.5"/>
+          <path d="M65.1-49.9l9.5-7.3"/>
+          <path d="M71-41l10.4-6"/>
+          <path d="M75.8-31.4l11-4.6"/>
+          <path d="M79.2-21.2l11.6-3.1"/>
+          <path d="M81.3-10.7l11.9-1.6"/>
+        </g>
+        <circle r="80" fill="#1a1b1f"/>
+        <circle r="80" fill="url(#lp-knob-top-1)"/>
+        <circle r="79" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>
+        <circle r="95" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2"/>
+      </g>
+    </g>
+    <text x="209" y="367" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.06em;fill:#dfe3e6;font-size:36px">VOL</text>
+    <text x="433" y="367" text-anchor="middle" style="font-family:Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.06em;fill:#dfe3e6;font-size:36px">PARA</text>
+    <text transform="matrix(0 1 -1 0 521 456)" style="font-family:Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.06em;fill:#dfe3e6;font-size:24px">IN</text>
+    <g transform="matrix(0 1 -1 0 106 550)" style="font-family:Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:.06em;fill:#dfe3e6;font-size:24px">
+      <text>OUT</text>
+      <path d="M56 0l6-17" fill="none" stroke="#dfe3e6" stroke-width="2.4" stroke-linecap="round"/>
+      <text x="66">PHONES</text>
+    </g>
+    <path d="M464 469c15.454.0 28 12.546 28 28V642c0 15.454-12.546 28-28 28H178C162.546 670 150 657.454 150 642V497c0-15.454 12.546-28 28-28z" fill="#050709" stroke="#2a2e33" stroke-width="2"/>
+    <rect x="176" y="495" width="294" height="149" rx="7" fill="#02080d"/>
+    <g fill="none" stroke="#dfe3e6" stroke-width="3.2" opacity=".9">
+      <path d="M251 690H202C187.333 690 180 697.667 180 713v20c0 14.667 7.333 22 22 22h49V719H221v12h13v11H205C198.333 742 195 738.333 195 731V714C195 706.667 198.333 703 205 703h46V690z"/>
+      <path d="M261 755V690h48C325.667 690 334 697.333 334 712 334 727.333 325.667 735 309 735H277v20H261zm16-52v19h30C314.333 722 318 718.667 318 712 318 706 314.333 703 307 703H277z"/>
+      <rect x="340" y="716" width="43" height="15"/>
+      <path d="M461 690H390v37h45C443 727 447 729.667 447 735 447 739.667 443 742 435 742H390v13h47C455.667 755 465 748.333 465 735 465 721 456.667 714 440 714H406V703h55V690z"/>
+    </g>
+    <circle id="pedal-led" cx="320" cy="979" r="149" fill="url(#lp-ring-1)" stroke="#f3764f" stroke-opacity=".7" stroke-width="3"/>
+    <circle cx="320" cy="979" r="113" fill="url(#lp-chrome-1)" stroke="#6f777d" stroke-width="2"/>
+    <rect x="-11" y="-112" width="22" height="34" rx="2" fill="#3a3f45" transform="translate(320 979) rotate(45)"/>
+    <rect x="-11" y="-112" width="22" height="34" rx="2" fill="#3a3f45" transform="translate(320 979) rotate(135)"/>
+    <rect x="-11" y="-112" width="22" height="34" rx="2" fill="#3a3f45" transform="translate(320 979) rotate(225)"/>
+    <rect x="-11" y="-112" width="22" height="34" rx="2" fill="#3a3f45" transform="translate(320 979) rotate(315)"/>
+    <circle cx="320" cy="979" r="80" fill="url(#lp-chrome-1)" stroke="#8a9298" stroke-width="2"/>
+    <circle cx="320" cy="979" r="58" fill="#302d2e"/>
+  </g>
+</svg>

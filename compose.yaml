@@ -1,0 +1,10 @@
+name: valedoom
+services:
+  valedoom:
+    build:
+      context: .
+      target: server
+      args:
+        JS_RUNTIME: ${JS_RUNTIME:-bun}
+    ports:
+      - 127.0.0.1:10666:10666

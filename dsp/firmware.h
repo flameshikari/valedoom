@@ -1,44 +1,89 @@
-/* The sound: runs on the DSP, 64 samples at a time (opengp5/platform/dsp/gp5_dsp.h, opengp5/docs/platform/api.md).
- * An overdrive: gain, a soft clip (tanhf), a one-pole low-pass, the output level. Settings come from ../params.h:
- * fw_param() hears each change, gp5_param() reads the current value. */
-#include "gp5_math.h"
+#include "effects.h"
+#include "../nds32/fx_link.h"
+_Static_assert(VD_WORDS == GP5_LINK_WORDS && VD_SEQUENCE > (int)MUSIC_WORDS, "Audio link size");
+_Static_assert(GP5_BLOCK == 64 && GP5_SAMPLE_RATE == 48000, "Audio format");
+static FxRack rack GP5_LARGE;
+static unsigned setting = FX_CRUNCH;
+static unsigned local_amp;
+static void fw_init(void) {}
 
-static float gain, gain_now;       /* drive as a factor, and the one in use (glides, so turning never clicks) */
-static float level, level_now;
-static float tone_a, lp;           /* low-pass coefficient and its state */
-static float mix_now;              /* 0 = bypassed, 1 = on, gliding between */
-
-static float db10(int32_t v) { return powf(10.0f, (float)v / 200.0f); }   /* tenths of a dB -> a factor */
-
-static void fw_param(uint32_t id, int32_t v)
+/* OpenGP5 restarts a stalled slave on the control core. Its SPI master
+   also needs a way out if the previous DMA never completes. The early
+   hook runs after spi1_take and before the next transfer, never during
+   loader handover. ST[22] counts skipped starts, even with stale RX data. */
+static void fw_link_early(const int32_t *in, int32_t *lo)
 {
-    if (id == GP5_P_DRIVE) gain = db10(v);
-    if (id == GP5_P_LEVEL) level = db10(v);
-    if (id == GP5_P_TONE) tone_a = 1.0f - expf(-2.0f * GP5_PI * (float)v / (float)GP5_SAMPLE_RATE);
+    (void)in; (void)lo;
+#if defined(AUDIO_SPI1) && !defined(GP5_HOST)
+    static uint32_t last_busy, busy, empty, attempts, last_seq, stale;
+    const int32_t *li = gp5_link_in();
+    uint32_t seq = li[VD_SEQUENCE];
+    uint32_t skipped = ST[22];
+    busy = skipped != last_busy ? busy + 1 : 0;
+    last_busy = skipped;
+    empty = li[0] ? 0 : empty + 1;
+    stale = seq && seq == last_seq ? stale + 1 : 0;
+    last_seq = seq;
+    /* Allow normal startup, a single late frame and the slave's 50 ms
+       retry. An empty stream for 64 blocks is about 85 ms at 48 kHz. */
+    if (busy < 8 && stale < 8 && empty < 64) return;
+    spi1_quiet();
+    spi1_init();
+    lo[0] = 0; /* discard the pending return packet */
+    if (attempts++ < 2)
+        gp5_log("SPI restart: busy %u, stale %u, empty %u, starts %u",
+                (unsigned)busy, (unsigned)stale, (unsigned)empty, (unsigned)ST[21]);
+    last_seq = stale = busy = empty = 0;
+#endif
 }
 
-static void fw_init(void)
+static void send_pitch(const int32_t *in, int32_t *lo)
 {
-    fw_param(GP5_P_DRIVE, gp5_param(GP5_P_DRIVE));        /* params.h's defaults, until the control half sends its own */
-    fw_param(GP5_P_LEVEL, gp5_param(GP5_P_LEVEL));
-    fw_param(GP5_P_TONE, gp5_param(GP5_P_TONE));
-    gain_now = gain; level_now = level; lp = 0.0f; mix_now = 1.0f;
-}
-
-static void fw_process(const int32_t *in, int32_t *out_left, int32_t *out_right)
-{
-    float on = gp5_param(GP5_P_ON) ? 1.0f : 0.0f;
-    for (uint32_t i = 0; i < GP5_BLOCK; i++) {
-        float x = (float)in[i] / GP5_FULL_SCALE;
-        gain_now += 0.002f * (gain - gain_now);
-        level_now += 0.002f * (level - level_now);
-        mix_now += 0.002f * (on - mix_now);
-        lp += tone_a * (tanhf(x * gain_now) - lp);
-        float y = x + mix_now * (lp * level_now - x);        /* a smooth switch between dry and the effect */
-        if (y > 0.999f) y = 0.999f;
-        if (y < -0.999f) y = -0.999f;
-        out_left[i] = out_right[i] = (int32_t)(y * GP5_FULL_SCALE);
+    lo[0] = VD_DRY;
+    for (unsigned group = 0; group < 8; group++) {
+        int32_t sum = 0;
+        for (unsigned j = 0; j < 8; j++) sum += in[group*8+j] / 65536;
+        lo[1 + group] = sum / 8;
     }
 }
 
-static int fw_command(uint32_t cmd, const uint8_t *p, uint32_t n) { (void)cmd; (void)p; (void)n; return 0; }   /* none */
+GP5_FAST static void fw_process(const int32_t *in, int32_t *left, int32_t *right)
+{
+    static int32_t previous;
+    const int32_t *li = gp5_link_in();
+    int32_t *lo = gp5_link_out();
+    int32_t mode = li[0];
+    /* A missing packet is all zeros. Only the explicit EFFECTS command
+       permits fallback. A valid game frame takes priority. */
+    if (!mode && local_amp) mode = VD_AMP;
+    if (mode && mode != VD_AMP) local_amp = 0;
+    lo[0] = 0;
+    if (previous != mode) {
+        rack.guitar.mode = 0;
+        rack.guitar.wet = 0;
+        rack.previous_music = rack.previous_sfx = rack.music_peak = 0;
+        previous = mode;
+    }
+    if (mode == VD_GAME || mode == VD_AMP) {
+        send_pitch(in, lo);
+        if (mode == VD_GAME)
+            fx_block(&rack, setting
+                     | (li[1 + MUSIC_TAG] == VD_DETAIL ? FX_DETAIL : 0), in, li + 1, left);
+        else fx_amp_block(&rack, setting, in, left);
+        for (unsigned i = 0; i < GP5_BLOCK; i++) right[i] = left[i];
+        return;
+    }
+
+    for (unsigned i = 0; i < GP5_BLOCK; i++) right[i] = left[i] = 0;
+}
+
+static int fw_command(uint32_t cmd, const uint8_t *p, uint32_t size)
+{
+    if (cmd != 0x7f10 || size < 12 || p[4] || p[5] || p[6] || p[7]) return 0;
+    if (!(p[8] & ~(VD_LOCAL_AMP | 7)) && !p[9] && !p[10] && !p[11]) {
+        setting = p[8] & ~VD_LOCAL_AMP;
+        local_amp = p[8] & VD_LOCAL_AMP;
+    }
+    gp5_ack();
+    return 1;
+}

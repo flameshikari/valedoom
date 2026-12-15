@@ -1,2 +1,23 @@
-build/
+# Generated firmware, simulator output and local tools
+/build/
+/src/web/node_modules/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
 .DS_Store
+
+# Local configuration and user-supplied assets
+.env
+.env.*
+!.env.example
+*.[wW][aA][dD]
+*.[rR][oO][mM]
+*.[bB][iI][nN]
+*.[sS][fF][23]
+*.[wW][aA][vV]
+/src/desktop/public/*
+!/src/desktop/public/desktop.js
+/src/desktop/*.syso
+/src/desktop/valedoom
+/src/desktop/valedoom.exe

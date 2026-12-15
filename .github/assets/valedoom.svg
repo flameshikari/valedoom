@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -24 2733 814" role="img" aria-labelledby="title">
+  <title id="title">VALEDOOM</title>
+  <metadata>
+    Outlined from AmazDooM Left by Amazingmax (https://www.dafont.com/amazdoom.font).
+    CC BY-NC 3.0 (https://creativecommons.org/licenses/by-nc/3.0/).
+  </metadata>
+  <defs>
+    <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+      <stop stop-color="#fff3ba"/>
+      <stop offset="45%" stop-color="#ffbf52"/>
+      <stop offset="100%" stop-color="#bc532f"/>
+    </linearGradient>
+    <!-- Match the two clipped line boxes of .wordmark on the pedal display. -->
+    <clipPath id="line"><rect width="1384" height="1000"/></clipPath>
+  </defs>
+  <g fill="url(#foil)">
+    <g clip-path="url(#line)">
+      <path d="M187 -45H297V488L-8 732L0 713V-20L-20 -45H110V463L187 407Z"/>
+      <path d="M443 73V235H513V73ZM456 650 326 751 333 721V-20L313 -45H562L630 -4V501L637 507L513 605V353H443V631L444 632Z"/>
+      <path d="M776 -20V459L843 407V361H963V488L658 732L666 713V-20L646 -45H796Z"/>
+      <path d="M1296 474 1305 482 1296 489V488L985 736L999 678V-20L979 -45H1228L1296 -4V97H1176V73H1109V185H1224V303H1109V456L1176 407V361H1296Z"/>
+    </g>
+    <g transform="translate(1332)" clip-path="url(#line)">
+      <path d="M229 -45 297 -4V488L-8 732L0 713V-20L-20 -45ZM110 73V458L177 407V73Z"/>
+      <path d="M586 -45 630 6V588L467 726L330 599V10L372 -45ZM443 63V513L510 572V63Z"/>
+      <path d="M919 -45 963 6V588L800 726L663 599V10L705 -45ZM776 63V513L843 572V63Z"/>
+      <path d="M1250 310 1175 577 1102 378V644L1118 667L1050 718L985 766L998 706V-16L979 -45H1111L1173 113L1231 -45H1359L1351 -21V481L1358 487L1250 568Z"/>
+    </g>
+  </g>
+</svg>

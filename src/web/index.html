@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151211">
+  <title>VALEDOOM</title>
+  <meta property="og:title" content="VALEDOOM">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vd.hexed.pw/">
+  <meta property="og:image" content="https://vd.hexed.pw/assets/images/valedoom-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VALEDOOM">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://vd.hexed.pw/">
+  <link rel="icon" type="image/png" sizes="320x320" href="./assets/images/favicon.png">
+  <link rel="preload" href="./assets/fonts/amazdoom-left.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/space-mono-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/images/doom.jpg" as="image">
+  <script>document.documentElement.classList.add("booting")</script>
+  <link rel="stylesheet" href="./styles/style.css">
+  <script type="module" src="./app.js" onerror="document.documentElement.classList.remove('booting')"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="m-build" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M104,104h48v48H104Zm136,48a8,8,0,0,1-8,8H216v40a16,16,0,0,1-16,16H160v16a8,8,0,0,1-16,0V216H112v16a8,8,0,0,1-16,0V216H56a16,16,0,0,1-16-16V160H24a8,8,0,0,1,0-16H40V112H24a8,8,0,0,1,0-16H40V56A16,16,0,0,1,56,40H96V24a8,8,0,0,1,16,0V40h32V24a8,8,0,0,1,16,0V40h40a16,16,0,0,1,16,16V96h16a8,8,0,0,1,0,16H216v32h16A8,8,0,0,1,240,152ZM168,96a8,8,0,0,0-8-8H96a8,8,0,0,0-8,8v64a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8Z"/></symbol>
+<symbol id="m-minimize" viewBox="0 0 18 18"><path d="M3 12H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="m-close" viewBox="0 0 18 18"><path d="M4 4L14 14M14 4L4 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="m-log" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M224,128A96,96,0,0,1,62.11,197.82a8,8,0,1,1,11-11.64A80,80,0,1,0,71.43,71.43C67.9,75,64.58,78.51,61.35,82L77.66,98.34A8,8,0,0,1,72,112H32a8,8,0,0,1-8-8V64a8,8,0,0,1,13.66-5.66L50,70.7c3.22-3.49,6.54-7,10.06-10.55A96,96,0,0,1,224,128ZM128,72a8,8,0,0,0-8,8v48a8,8,0,0,0,3.88,6.86l40,24a8,8,0,1,0,8.24-13.72L136,123.47V80A8,8,0,0,0,128,72Z"/></symbol>
+<symbol id="m-settings" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M184,80a8,8,0,0,1,8-8h24a8,8,0,0,1,0,16H192A8,8,0,0,1,184,80ZM40,88h96v16a8,8,0,0,0,8,8h16a8,8,0,0,0,8-8V56a8,8,0,0,0-8-8H144a8,8,0,0,0-8,8V72H40a8,8,0,0,0,0,16Zm176,80H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM96,144H80a8,8,0,0,0-8,8v16H40a8,8,0,0,0,0,16H72v16a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V152A8,8,0,0,0,96,144Z"/></symbol>
+<symbol id="m-download" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM208,208H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z"/></symbol>
+<symbol id="m-camera" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M2 5h5l2-3h6l2 3h5q2 0 2 2v12q0 2-2 2H2q-2 0-2-2V7q0-2 2-2m10 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11m0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7"/></symbol>
+<symbol id="m-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="6" fill="currentColor"/></symbol>
+<symbol id="m-stop" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor"/></symbol>
+<symbol id="m-play" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
+<symbol id="m-auto-next" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 4h16v2H3zm0 5h16v2H3zm0 5h7v2H3zm10-1 7 4.5-7 4.5zm8 0h2v9h-2z"/></symbol>
+<symbol id="m-pause" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></symbol>
+<symbol id="m-sound" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M160,32.25V223.69a8.29,8.29,0,0,1-3.91,7.18,8,8,0,0,1-9-.56l-65.57-51A4,4,0,0,1,80,176.16V79.84a4,4,0,0,1,1.55-3.15l65.57-51a8,8,0,0,1,10,.16A8.27,8.27,0,0,1,160,32.25ZM60,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H60a4,4,0,0,0,4-4V84A4,4,0,0,0,60,80Zm126.77,20.84a8,8,0,0,0-.72,11.3,24,24,0,0,1,0,31.72,8,8,0,1,0,12,10.58,40,40,0,0,0,0-52.88A8,8,0,0,0,186.74,100.84Zm40.89-26.17a8,8,0,1,0-11.92,10.66,64,64,0,0,1,0,85.34,8,8,0,1,0,11.92,10.66,80,80,0,0,0,0-106.66Z"/></symbol>
+<symbol id="m-mute" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M213.92,210.62a8,8,0,1,1-11.84,10.76L160,175.09v48.6a8.29,8.29,0,0,1-3.91,7.18,8,8,0,0,1-9-.56l-65.55-51A4,4,0,0,1,80,176.18V87.09L42.08,45.38A8,8,0,1,1,53.92,34.62Zm-27.21-55.46a8,8,0,0,0,11.29-.7,40,40,0,0,0,0-52.88,8,8,0,1,0-12,10.57,24,24,0,0,1,0,31.72A8,8,0,0,0,186.71,155.16Zm40.92-80.49a8,8,0,1,0-11.92,10.66,64,64,0,0,1,0,85.34,8,8,0,1,0,11.92,10.66,80,80,0,0,0,0-106.66ZM153,119.87a4,4,0,0,0,7-2.7V32.25a8.27,8.27,0,0,0-2.88-6.4,8,8,0,0,0-10-.16L103.83,59.33a4,4,0,0,0-.5,5.85ZM60,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H60a4,4,0,0,0,4-4V84A4,4,0,0,0,60,80Z"/></symbol>
+<symbol id="m-stats" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2 12h5v9H2zm7-9h6v18H9zm8 5h5v13h-5z"/></symbol>
+<symbol id="m-refresh" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21 2v9h-9l3.6-3.6A6 6 0 1 0 18 14h3.1a9 9 0 1 1-3.4-8.8z"/></symbol>
+<symbol id="m-guitar" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+  <path fill-rule="evenodd" d="M22 1l1 1-1 4-3 1-5 5c1.7 2.8.5 4.7-1.6 5.4-1.3.4-1.6 2.1-2.7 3.2a5.2 5.2 0 0 1-7.3-7.3c1.1-1.1 2.8-1.4 3.2-2.7C6.3 8.5 8.2 7.3 11 9l5-5 1-2zM11 13a2 2 0 1 0-4 0 2 2 0 1 0 4 0M4 16l3 3 1-1-3-3z"/>
+</symbol>
+<symbol id="m-keys" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+  <path fill-rule="evenodd" d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 3v2h2V7zm4 0v2h2V7zm4 0v2h2V7zm4 0v2h2V7zm4 0v2h2V7zM3 11v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zM6 15v2h12v-2z"/>
+</symbol>
+<symbol id="m-unplug" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+  <g transform="rotate(-45 12 12)">
+    <path d="M-2 11h4a4 4 0 0 1 4-4h2v10H6a4 4 0 0 1-4-4h-4a1 1 0 0 1 0-2Z"/>
+    <path d="M26 11h-4a4 4 0 0 0-4-4h-3v2h-3a1 1 0 0 0 0 2h3v2h-3a1 1 0 0 0 0 2h3v2h3a4 4 0 0 0 4-4h4a1 1 0 0 0 0-2Z"/>
+    <rect x="10" y="1" width="2" height="4" rx="1"/><rect x="10" y="19" width="2" height="4" rx="1"/>
+  </g>
+</symbol>
+<symbol id="m-plug" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM29,103.43l20,8A8,8,0,1,0,55,96.57l-20-8A8,8,0,0,0,29,103.43ZM227,152.57l-20-8A8,8,0,1,0,201,159.43l20,8A8,8,0,0,0,227,152.57ZM159.43,201A8,8,0,0,0,144.57,207l8,20A8,8,0,1,0,167.43,221ZM237.91,18.52a8,8,0,0,0-11.5-.18L174,70.75l-5.38-5.38a32,32,0,0,0-45.28,0L106.14,82.54a4,4,0,0,0,0,5.66l61.7,61.66a4,4,0,0,0,5.66,0l16.74-16.74a32.76,32.76,0,0,0,9.81-22.52,31.82,31.82,0,0,0-9.37-23.17l-5.38-5.37,52.2-52.17A8.22,8.22,0,0,0,237.91,18.52ZM85.64,90.34a8,8,0,0,0-11.49.18,8.22,8.22,0,0,0,.41,11.37L80.67,108,65.34,123.31A31.82,31.82,0,0,0,56,146.47,32.75,32.75,0,0,0,65.77,169l5,4.94L18.49,226.13a8.21,8.21,0,0,0-.61,11.1,8,8,0,0,0,11.72.43L82,185.25l5.37,5.38a32.1,32.1,0,0,0,45.29,0L148,175.31l6.34,6.35a8,8,0,0,0,11.32-11.32Z"/></symbol>
+<symbol id="m-usb" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></symbol>
+<symbol id="m-synth" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm1 2v8h1v4h1v-4h1V6Zm5 0v8h1v4h1v-4h1V6Zm6 0v8h1v4h1v-4h1V6Z"/></symbol>
+<symbol id="m-music" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M156.3,96a31.92,31.92,0,0,0,0,32H99.7a31.92,31.92,0,0,0,0-32ZM72,96a16,16,0,1,0,16,16A16,16,0,0,0,72,96ZM240,64V192a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V64A16,16,0,0,1,32,48H224A16,16,0,0,1,240,64ZM186,192l-15.6-20.8A8,8,0,0,0,164,168H92a8,8,0,0,0-6.4,3.2L70,192Zm30-80a32,32,0,0,0-32-32H72a32,32,0,0,0,0,64H184A32,32,0,0,0,216,112ZM184,96a16,16,0,1,0,16,16A16,16,0,0,0,184,96Z"/></symbol>
+<symbol id="m-help" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,168a12,12,0,1,1,12-12A12,12,0,0,1,128,192Zm8-48.72V144a8,8,0,0,1-16,0v-8a8,8,0,0,1,8-8c13.23,0,24-9,24-20s-10.77-20-24-20-24,9-24,20v4a8,8,0,0,1-16,0v-4c0-19.85,17.94-36,40-36s40,16.15,40,36C168,125.38,154.24,139.93,136,143.28Z"/></symbol>
+<symbol id="m-source" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM92.8,145.6a8,8,0,1,1-9.6,12.8l-32-24a8,8,0,0,1,0-12.8l32-24a8,8,0,0,1,9.6,12.8L69.33,128Zm58.89-71.4-32,112a8,8,0,1,1-15.38-4.4l32-112a8,8,0,0,1,15.38,4.4Zm53.11,60.2-32,24a8,8,0,0,1-9.6-12.8L186.67,128,163.2,110.4a8,8,0,1,1,9.6-12.8l32,24a8,8,0,0,1,0,12.8Z"/></symbol>
+<symbol id="m-license" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M220.8,169.6A8,8,0,0,0,216,168h-8V64a32,32,0,0,0-32-32H40A32,32,0,0,0,8,64C8,77.61,18.05,85.54,19.2,86.4h0A7.89,7.89,0,0,0,24,88a8,8,0,0,0,4.87-14.33h0C28.83,73.62,24,69.74,24,64a16,16,0,0,1,32,0V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32C232,178.39,222,170.46,220.8,169.6ZM104,96h64a8,8,0,0,1,0,16H104a8,8,0,0,1,0-16Zm-8,40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H104A8,8,0,0,1,96,136Zm104,72H107.71A31.82,31.82,0,0,0,112,192a26.92,26.92,0,0,0-1.21-8h102a12.58,12.58,0,0,1,3.23,8A16,16,0,0,1,200,208Z"/></symbol>
+<symbol id="m-pedal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="5" y="1" width="14" height="22" rx="2.5"/><path d="M3 11v3m18-7v3M8 5h.2M15.8 5h.2" stroke-width="2.5"/>
+  <rect x="8" y="8.5" width="8" height="3" rx=".6"/><circle cx="12" cy="17.5" r="3.1"/><circle cx="12" cy="17.5" r="1" fill="currentColor"/>
+</symbol>
+<symbol id="m-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="m-copy" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4 3h10v2H5v12H3V4a1 1 0 0 1 1-1Z"/><rect x="7" y="7" width="14" height="15" rx="2"/></symbol>
+<symbol id="m-swap" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1-5.66-13.66L180.65,72a79.48,79.48,0,0,0-54.72-22.09h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27,96,96,0,0,1,192,60.7l18.36-18.36A8,8,0,0,1,224,48ZM186.41,183.29A80,80,0,0,1,75.35,184l18.31-18.31A8,8,0,0,0,88,152H40a8,8,0,0,0-8,8v48a8,8,0,0,0,13.66,5.66L64,195.3a95.42,95.42,0,0,0,66,26.76h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></symbol>
+<symbol id="m-export" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M10 15h4V8h4l-6-6-6 6h4zM3 16h3v3h12v-3h3v6H3z"/></symbol>
+<symbol id="m-insert" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M10 2h4v8h4l-6 6-6-6h4zM3 16h3v3h12v-3h3v6H3z"/></symbol>
+<symbol id="m-fx" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M1 9h3v6H1zm5-5h3v16H6zm5 3h3v10h-3zm5-5h3v20h-3zm5 7h3v6h-3z"/></symbol>
+<symbol id="m-mic" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zm-4 5h2v1a6 6 0 0 0 12 0v-1h2v1a8 8 0 0 1-7 7.94V21h3v2H8v-2h3v-2.06A8 8 0 0 1 4 11z"/></symbol>
+<symbol id="m-trash" viewBox="0 0 256 256" fill="currentColor" stroke="none"><path d="M224,56a8,8,0,0,1-8,8h-8V208a16,16,0,0,1-16,16H64a16,16,0,0,1-16-16V64H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,56ZM88,32h80a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16Z"/></symbol>
+</defs></svg>
+
+<div class="console">
+<main class="workbench"><div class="workflow">
+<noscript>Enable JavaScript to build firmware and connect your pedal.</noscript>
+<section class="panel firmware" aria-label="Firmware builder">
+<div class="disk-space"><div class="drop" id="drop" aria-busy="true">
+<button id="choose" type="button"><svg class="disk-outline" viewBox="2.75 2.75 150.5 158.5" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs><linearGradient id="disk-surface" href="#plastic" x2="1" y2="1"/><path id="disk-contour" vector-effect="non-scaling-stroke" d="M8 3h132l13 13v140q0 5-5 5H8q-5 0-5-5V8q0-5 5-5z"/>
+  <clipPath id="disk-cutout"><use href="#disk-contour"/></clipPath>
+  <pattern id="disk-lines" patternUnits="userSpaceOnUse" width="4" height="12" patternTransform="rotate(-45)">
+    <path d="M0 .75h4m-4 1.5h4m-4 1.5h4m-4 1.5h4m-4 1.5h4m-4 1.5h4m-4 1.5h4m-4 1.5h4" stroke="var(--paper-ink)" stroke-opacity=".38" stroke-width="1px" vector-effect="non-scaling-stroke"/></pattern>
+</defs>
+<use class="disk-base" href="#disk-contour"/>
+<g clip-path="url(#disk-cutout)">
+  <rect class="disk-stripes" x="-14" y="-14" width="172" height="180" fill="url(#disk-lines)"/>
+</g>
+<use class="silhouette" href="#disk-contour"/></svg><svg class="wad-disk" viewBox="2.75 2.75 150.5 158.5" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="plastic" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--plastic-light)"/><stop offset=".48" stop-color="var(--plastic)"/><stop offset="1" stop-color="var(--plastic-dark)"/></linearGradient>
+    <linearGradient id="shutter"><stop stop-color="#707377"/><stop offset=".12" stop-color="var(--metal)"/><stop offset=".42" stop-color="var(--metal-dark)"/><stop offset=".76" stop-color="var(--metal-light)"/><stop offset="1" stop-color="#828385"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="var(--paper)"/><stop offset="1" stop-color="var(--paper-dark)"/></linearGradient>
+    <linearGradient id="foil" x2="0" y2="1"><stop stop-color="var(--foil-light)"/><stop offset=".45" stop-color="var(--foil-gold)"/><stop offset="1" stop-color="var(--foil-copper)"/></linearGradient>
+    <pattern id="ridges" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h3" stroke="#fff" stroke-opacity=".055"/></pattern>
+  </defs>
+  <g>
+  <path d="M8 3h132l13 13v140q0 5-5 5H8q-5 0-5-5V8q0-5 5-5z" class="disk-shell" fill="url(#plastic)" stroke="var(--plastic-edge)" stroke-width="1"/>
+  <path d="M7 9v145m5 4h132" fill="none" stroke="#131314"/>
+  <path d="M30 5h97v48q0 4-4 4H34q-4 0-4-4z" fill="var(--plastic-dark)" stroke="#454547"/>
+  <path d="M42 4h80v47q0 3-3 3H44q-3 0-3-3z" fill="url(#shutter)" stroke="#777a7b"/>
+  <path d="M92 10h17v36H92z" fill="#1b1b1e" stroke="#646569"/>
+  <path d="M46 9v37m2-38v38" stroke="var(--metal-light)" opacity=".38"/>
+  <rect x="17" y="65" width="122" height="88" rx="3" fill="url(#paper)" stroke="#19191b" stroke-width="2"/>
+  <g class="disk-print">
+    <rect x="17" y="72" width="122" height="48" fill="var(--label)"/>
+    <path d="m17 113 69-41h17l-74 48H17zm37 7 76-48h9v8l-65 40z" fill="var(--label-stripe)"/>
+    <text x="78" y="118" text-anchor="middle" fill="url(#foil)" style="font:46px AmazLeft,serif">DooM</text>
+    <path d="M25 129h105m-105 7h87m-87 7h54" stroke="var(--paper-ink)"/>
+  </g>
+  <path d="M4 63h11v87H4zm137 0h11v87h-11z" fill="url(#ridges)"/>
+  <path d="M8 143h6v9H8zm134 0h6v9h-6z" fill="#0c0c0d" stroke="#48484a"/>
+  </g>
+  <g class="sequel-label" fill="var(--bronze)" stroke="#502718" stroke-width=".8" aria-hidden="true">
+    <!-- Optical midpoint between the facing edges of the two O glyphs. -->
+    <path transform="translate(75.57 104)" d="M-8 0h7l-1 2v9l1 3h-7l2-3V2z M8 0H1l1 2v9l-1 3h7l-2-3V2z"/>
+  </g>
+  <use class="disk-shade" href="#disk-contour" fill="#080708"/>
+</svg>
+<span class="drop-prompt">
+  <span class="drop-line">
+    <span class="drop-part">DRAG<span aria-hidden="true">RIP</span></span>
+    <span class="drop-join">AND<span aria-hidden="true">AND</span></span>
+    <span class="drop-part">DROP<span aria-hidden="true">TEAR</span></span>
+  </span>
+  <span class="drop-part">WADS AND ROMS HERE<span aria-hidden="true">UNTIL IT IS DONE</span></span>
+</span><span class="drop-plus" aria-hidden="true">+</span></button>
+<div class="disk-actions" role="group" aria-label="Loaded WAD">
+  <button type="button" id="swapWad" aria-label="Swap" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-swap"/></svg><span>SWAP</span></button>
+  <button type="button" id="insertWad" aria-label="Insert"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-insert"/></svg><span>INSERT</span></button>
+</div><p id="wadNotice" role="status" hidden></p><p id="buildStatus" role="status" hidden></p></div></div>
+<input id="file" type="file" accept=".wad,.bin" multiple hidden>
+<div class="build-tools" role="group" aria-label="Build tools"><div class="menu-caption"><strong>FirmwarE</strong><small id="engineVersion" role="status"><!-- engine version --></small></div><button id="buildCampaign" disabled class="menu-action" aria-label="Build firmware"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-build"/><circle class="build-spinner" cx="9" cy="9" r="6" stroke-dasharray="27 11"/></svg><span class="build-label">Build</span><span class="cancel-label">Cancel</span></button><button class="menu-action" type="button" id="openHistory" disabled data-dialog="buildHistory" aria-label="Build history"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-log"/></svg><span>History</span></button><button type="button" class="menu-action" data-dialog="settings" aria-haspopup="dialog" aria-label="Settings" id="openSettings" disabled><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-settings"/></svg><span>Settings</span></button><button type="button" class="menu-action" data-dialog="synthDialog" aria-haspopup="dialog" id="openSynth"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-synth"/></svg><span>Synthesizer</span></button></div>
+<dialog id="synthDialog" aria-labelledby="synthTitle">
+  <header><h2 id="synthTitle">Synthesizer</h2><button class="icon" type="button" data-close aria-label="Close synthesizer"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button></header>
+  <div class="sheet">
+    <div class="synth-heading"><svg class="synth-icon" aria-hidden="true" viewBox="0 0 18 18"><use href="#m-synth"/></svg><strong>GeneralUser GS</strong><span class="synth-state installed">Built in</span></div>
+    <div class="synth-heading"><svg class="synth-icon" aria-hidden="true" viewBox="0 0 18 18"><use href="#m-synth"/></svg><strong>FM Synth</strong><span class="synth-state installed">Built in</span></div>
+    <div id="synthLibrary"></div>
+  </div>
+</dialog>
+<dialog id="buildHistory" aria-labelledby="historyTitle"><header><h2 id="historyTitle">History</h2><button id="clearHistory" class="icon" type="button" aria-label="Delete all images" data-tip="Delete all images" aria-haspopup="dialog" disabled><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#m-trash"/></svg></button><button class="icon" type="button" data-close aria-label="Close build history"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#m-close"/></svg></button></header><div class="sheet"><p id="historyStatus" role="status"></p><ul id="historyEntries"></ul></div></dialog>
+<dialog id="clearHistoryDialog" aria-labelledby="clearHistoryTitle"><header><h2 id="clearHistoryTitle">Clear history?</h2></header><form method="dialog" class="sheet"><p>Remove all cached firmware images from this browser?</p><div class="history-confirm-actions"><button value="cancel" autofocus>Cancel</button><button class="primary" value="clear">Clear history</button></div></form></dialog>
+<dialog id="settings" aria-labelledby="settingsTitle"><header><h2 id="settingsTitle">Settings</h2>
+  <button id="resetAll" class="icon" type="button" aria-label="Reset all" data-tip="Reset all" aria-haspopup="dialog"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#m-trash"/></svg></button><button class="icon" type="button" data-close aria-label="Close settings"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button></header><div class="sheet"><p class="settings-empty">Insert a WAD to configure firmware.</p><fieldset id="mapOptions" hidden><legend>Episodes</legend>
+            <div id="chapters"></div>
+            <h3 id="musicHeading">Synthesizer</h3>
+            <div class="music-choice"><select aria-labelledby="musicHeading" id="musicEngine"><option value="generaluser">GeneralUser GS</option><option value="fm">FM Synth</option></select>
+              <label class="jukebox-toggle" data-tip="Include full pedal jukebox">
+                <input id="fullSoundtrack" type="checkbox" aria-label="Include full pedal jukebox">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 4h13v2H2zm0 5h10v2H2zm0 5h8v2H2zm13-6 7-2v4l-5 1.4V18a3.5 3.5 0 1 1-2-3.16z"/></svg>
+              </label>
+            </div>
+
+            <h3 id="bootHeading">Boot Entry</h3>
+            <select id="bootEntry" aria-labelledby="bootHeading">
+              <option value="pedal">Pedal Setting</option>
+              <option value="fx">Guitar FX</option>
+              <option value="menu">Main Menu</option>
+              <option value="tuner">Tuner</option>
+            </select>
+            <div class="flash-budget" aria-busy="false">
+              <h3 id="sizeHeading">Firmware size</h3>
+              <div id="budgetTotal" data-dsp-size="DSP_SIZE" data-dsp-used="DSP_USED"></div>
+            </div></fieldset></div></dialog>
+<dialog id="resetAllDialog" aria-labelledby="resetAllTitle"><header><h2 id="resetAllTitle">Reset all?</h2></header>
+  <form method="dialog" class="sheet"><p>Delete all VALEDOOM data from this browser, including WADs, firmware images, rendered tracks, ROM files and settings?</p>
+    <p id="resetError" role="alert" hidden></p>
+    <div class="history-confirm-actions"><button value="cancel" autofocus>Cancel</button><button type="button" class="primary" id="confirmReset">Reset all</button></div>
+  </form></dialog>
+</section>
+<section class="dock" aria-label="Pedal">
+<nav aria-label="Device tools"><div class="menu-caption"><strong>PedaL</strong><div class="device"><span id="deviceState" role="status">Disconnected</span></div></div>
+  <button id="connect" class="menu-action" aria-label="Connect pedal"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-plug"/></svg><span>Connect</span></button>
+  <button type="button" class="menu-action" id="openFlash" disabled data-dialog="flashDialog" aria-haspopup="dialog" aria-label="Flash firmware"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-usb"/><circle class="build-spinner" cx="9" cy="9" r="6" stroke-dasharray="27 11"/></svg><span>Flash</span></button>
+  <button type="button" class="menu-action" id="openStats" disabled data-dialog="statsDialog" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-stats"/></svg><span>Data</span></button>
+  <button type="button" class="menu-action" data-dialog="previewKeys" data-guide="pedal" aria-haspopup="dialog" aria-label="Controls"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-guitar"/></svg><span>Controls</span></button>
+</nav>
+<dialog id="statsResetDialog" aria-labelledby="statsResetTitle">
+  <header><h2 id="statsResetTitle">Reset pedal data?</h2></header>
+  <form method="dialog" class="sheet">
+    <p>Erase statistics and saved games for both campaigns on this pedal and restore default settings and guitar bindings? The emulator will keep its data.</p>
+    <div class="history-confirm-actions"><button value="cancel" autofocus>Cancel</button><button class="primary" value="reset">Reset</button></div>
+  </form>
+</dialog>
+<dialog id="statsDialog" aria-labelledby="statsTitle">
+  <header><h2 id="statsTitle">Data</h2>
+    <button class="icon" id="statsReset" type="button" aria-label="Reset pedal data" data-tip="Reset pedal data" aria-haspopup="dialog" disabled><svg aria-hidden="true"><use href="#m-trash"/></svg></button>
+    <button class="icon" id="statsRead" type="button" aria-label="Read pedal data" data-tip="Read pedal data"><svg aria-hidden="true"><use href="#m-refresh"/></svg></button>
+    <button class="icon" id="statsExport" type="button" disabled aria-label="Export JSON" data-tip="Export JSON"><svg aria-hidden="true"><use href="#m-export"/></svg></button>
+    <button class="icon" id="statsImport" type="button" aria-label="Import JSON" data-tip="Import JSON"><svg aria-hidden="true"><use href="#m-insert"/></svg></button>
+    <button class="icon" type="button" data-close aria-label="Close data"><svg aria-hidden="true"><use href="#m-close"/></svg></button>
+  </header>
+  <div class="sheet">
+    <input id="statsFile" type="file" accept=".json,application/json" hidden>
+    <div class="stats-scroll" tabindex="0" role="region" aria-label="Pedal data">
+      <table id="statsTable"><caption>Stats</caption></table>
+      <table id="dataPedal" hidden><caption>Pedal</caption></table>
+      <table id="dataGameplay" hidden><caption>Gameplay</caption></table>
+      <table id="dataJukebox" hidden><caption>Jukebox</caption></table>
+      <table id="dataControls" hidden><caption>Controls</caption></table>
+    </div>
+    <p id="statsStatus" role="status"></p>
+    <div id="statsActions" class="history-confirm-actions" hidden>
+      <button id="statsCancel" type="button">Cancel</button>
+      <button id="statsApply" type="button" class="primary">Replace pedal data</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="flashDialog" aria-labelledby="flashDialogTitle">
+  <header><h2 id="flashDialogTitle">FLASH</h2><button class="icon" type="button" data-close aria-label="Close Flash"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button></header>
+  <div class="sheet">
+    <div class="flash-console">
+      <div id="log" role="log" aria-label="USB flasher output" aria-relevant="additions text" tabindex="0">
+        <div>
+          <p id="flashVersion" hidden></p>
+          <p id="midiHelp">Select Connect in the Pedal menu and allow MIDI access.</p>
+          <div id="logDetails"></div>
+          <p id="flashStatus" hidden></p>
+        </div>
+      </div>
+      <div id="progressWrap">
+        <label id="progressText" for="progress">Transfer idle</label>
+        <progress id="progress" max="1" value="0"></progress>
+      </div>
+    </div>
+    <div class="flash-actions">
+      <label class="consent" data-tip="Accept flashing risk&#10;Keep the pedal connected and this tab open until the transfer finishes."><input type="checkbox" id="agree" aria-label="I accept the flashing risk and will keep the pedal connected and this tab open." disabled></label>
+      <button class="primary" id="flash" disabled>FLASH FIRMWARE</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="musicDialog" aria-labelledby="musicDialogTitle"><header><h2 id="musicDialogTitle">Jukebox</h2>
+  <button type="button" class="icon" id="autoNext" aria-label="Play next" data-tip="Play next" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#m-auto-next"/></svg></button>
+  <button type="button" class="icon" id="downloadTrack" aria-label="Download WAV" data-tip="Download WAV">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v8h5l-7 7-7-7h5zM3 19h18v3H3z"/></svg>
+  </button>
+  <button class="icon" type="button" data-close aria-label="Close Jukebox"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button></header><div class="sheet"><div id="jukebox" hidden><label>Synthesizer <select id="playerEngine"><option value="generaluser">GeneralUser GS</option><option value="fm">FM Synth</option></select></label>
+            <div id="playerOptions" hidden><label>Render mode <select id="playerSynth"><option value="compact">Pedal Sampler · Mono</option><option value="module">SC-55mkII Emulator · Stereo</option></select></label></div>
+            <label>Track<select id="trackList"></select></label>
+          <div class="track-player" role="group" aria-label="Jukebox player">
+            <button type="button" id="listen" class="icon" aria-label="Play track"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#m-play"/><circle class="build-spinner" cx="9" cy="9" r="6" stroke-dasharray="27 11"/></svg></button>
+            <button type="button" id="trackTime" aria-label="Show remaining time">0:00</button>
+            <div class="track-timeline">
+              <input id="trackSeek" aria-label="Playback position" type="range" min="0" max="1" value="0" step="0.1" disabled>
+              <progress id="trackRender" aria-label="Preparing track" max="100" hidden></progress>
+            </div>
+            <span id="trackDuration" aria-label="Total time">0:00</span>
+            <button id="trackMute" type="button" class="icon" aria-label="Mute"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#m-sound"/></svg></button>
+            <input id="trackVolume" type="range" aria-label="Volume" min="0" max="100" value="100">
+            <p id="trackState" role="alert" hidden></p>
+          </div>
+          <audio id="trackAudio" hidden preload="metadata"></audio>
+        </div></div></dialog>
+</section>
+<section class="controls" aria-label="Pedal emulator"><div class="preview-bar"><div class="menu-caption"><strong>EmulatoR</strong><small id="previewState" role="status">Standby</small></div><button id="screenshot" disabled class="menu-action" aria-label="Screenshot"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-camera"/></svg><span>Screenshot</span></button>
+<button id="record" disabled class="menu-action" aria-label="Record" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-record"/></svg><span>Record</span></button>
+<button type="button" class="menu-action" id="tunerMic" aria-pressed="false" aria-label="Tuner microphone" hidden><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-mic"/></svg><span>Mic</span></button>
+<button type="button" class="menu-action" data-dialog="musicDialog" aria-haspopup="dialog" aria-label="Jukebox" id="openMusic" disabled><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-music"/></svg><span>Jukebox</span></button><button type="button" class="menu-action" data-dialog="previewKeys" data-guide="keys" aria-haspopup="dialog" aria-label="Controls"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-keys"/></svg><span>Controls</span></button></div>
+
+</section>
+</div><section class="preview" aria-label="Interactive GP-5 pedal"><div class="veil" aria-hidden="true"></div>
+<button id="zoomControls" type="button" hidden class="icon" aria-label="Controls" aria-controls="previewKeys" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-keys"/></svg></button>
+<button id="leaveZoom" type="button" hidden class="icon" aria-label="Close zoom"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button>
+<dialog id="previewKeys" aria-labelledby="previewKeysTitle"><header><h2 id="previewKeysTitle">Controls</h2><button class="icon" type="button" data-close aria-label="Close Controls"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button></header><div class="sheet">
+<div class="control-pages">
+<section class="guitar-guide">
+  <h3>Guitar <span>Standard tuning</span></h3>
+  <table class="fretboard" aria-label="In-game actions by string and fret">
+  <thead><tr><th scope="col" aria-label="Fret">#</th><th scope="col">Open</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">6 <b>E</b></th>
+      <td><div data-pitch="E2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M11 12h2"/></svg><span>Fire</span></div></td><td></td><td></td><td></td>
+      <td><div data-pitch="G#2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 19v-4a6 6 0 0 0-6-6H4m5-5L4 9l5 5"/></svg><span>Turn left</span></div></td>
+      <td><div data-pitch="A2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>Forward</span></div></td>
+      <td><div data-pitch="A#2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19v-4a6 6 0 0 1 6-6h10m-5-5 5 5-5 5"/></svg><span>Turn right</span></div></td>
+    </tr>
+    <tr>
+      <th scope="row">5 <b>A</b></th>
+      <td><div data-pitch="A2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>Forward</span></div></td><td></td><td></td>
+      <td><div data-pitch="C3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3h7v18h-7M3 12h12m-5-5 5 5-5 5"/></svg><span>Use</span></div></td>
+      <td><div data-pitch="C#3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Strafe left</span></div></td>
+      <td><div data-pitch="D3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><span>Back</span></div></td>
+      <td><div data-pitch="D#3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span>Strafe right</span></div></td>
+    </tr>
+    <tr>
+      <th scope="row">3 <b>G</b></th>
+      <td><div data-pitch="G3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M5 20l7-7 7 7"/></svg><span>Run</span></div></td><td></td><td></td><td></td><td></td>
+      <td><div data-pitch="C4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg><span>Next weapon</span></div></td><td></td>
+    </tr>
+  </tbody>
+</table>
+  <div class="string-tips"><span><b>Pick</b> one string</span><span><b>Let ring</b> to keep moving</span><span><b>Mute</b> to stop</span></div>
+</section>
+<section class="pedal-guide">
+  <h3>Pedal <span>Guitar / Tuner · Effects</span></h3>
+  <div class="control-part">
+    <div><i class="mini-dial"></i>VOL</div>
+    <div><b>Turn</b> Output volume</div>
+  </div>
+  <div class="control-part">
+    <div><i class="mini-dial"></i>PARA</div>
+    <div><b>Turn</b> Scroll<br><b>Press</b> Select / map<br><b>Hold</b> Forward</div>
+  </div>
+  <div class="control-part">
+    <div><i class="mini-foot"></i>Footswitch</div>
+    <div><b>Tap</b> Back in menus<br><b>Tap</b> Use or fire<br><b>Hold 0.7 s</b> Menu</div>
+  </div>
+</section>
+<section class="keys-guide">
+  <div class="layout-options" role="group" aria-label="Keyboard layout">
+    <button type="button" data-layout="modern" aria-pressed="true">Modern</button>
+    <button type="button" data-layout="vanilla" aria-pressed="false">Vanilla</button>
+  </div>
+  <div class="key-pairs" id="modernKeys">
+    <div><span><kbd>W</kbd><kbd>S</kbd></span>Forward / back</div>
+    <div><span><kbd>A</kbd><kbd>D</kbd></span>Strafe left / right</div>
+    <div><span><kbd>Q</kbd><kbd>E</kbd></span>Turn left / right</div>
+    <div><span><kbd>Space</kbd></span>Select / fire</div>
+    <div><span><kbd>F</kbd></span>Use</div>
+    <div><span><kbd>Alt</kbd><kbd>Q</kbd><kbd>E</kbd></span>Strafe</div>
+    <div><span><kbd>Shift</kbd></span>Run</div>
+    <div><span><kbd>1–9</kbd></span>Weapon</div>
+    <div><span><kbd>M</kbd></span>Map</div>
+    <div><span><kbd>Tab</kbd></span>Menu / back</div>
+  </div>
+  <div class="key-pairs" id="vanillaKeys" hidden>
+    <div><span><kbd>↑</kbd><kbd>↓</kbd></span>Forward / back</div>
+    <div><span><kbd>←</kbd><kbd>→</kbd></span>Turn left / right</div>
+    <div><span><kbd>,</kbd><kbd>.</kbd></span>Strafe left / right</div>
+    <div><span><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd></span>Strafe</div>
+    <div><span><kbd>Ctrl</kbd></span>Fire</div>
+    <div><span><kbd>Space</kbd></span>Use</div>
+    <div><span><kbd>Shift</kbd></span>Run</div>
+    <div><span><kbd>1–9</kbd></span>Weapon</div>
+    <div><span><kbd>Tab</kbd></span>Map</div>
+    <div><span><kbd>Esc</kbd></span>Menu / back</div>
+  </div>
+  <div class="key-pairs">
+    <div><span><kbd>−</kbd><kbd>+</kbd></span>Volume</div>
+    <div><span><kbd>[</kbd><kbd>]</kbd></span>Turn PARA</div>
+    <div><span><kbd>P</kbd><kbd>Enter</kbd></span>Press PARA</div>
+  </div>
+</section>
+
+</div></div></dialog>
+<div class="stage"><div class="pedal"><!-- inline GP-5 enclosure --><button type="button" class="hardware dial volume" id="volumeDial" disabled role="slider" aria-label="Pedal volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span class="dial-marker" aria-hidden="true"></span></button>
+<button type="button" class="hardware dial para" id="paraDial" aria-label="PARA encoder" disabled><span class="dial-marker" aria-hidden="true"></span></button>
+<button type="button" class="hardware foot" id="pedalFoot" aria-label="Footswitch" disabled></button>
+<div class="lcd" role="button" tabindex="0" aria-label="Zoom in on display" aria-pressed="false"><canvas id="screen" width="160" height="80" tabindex="-1" aria-label="Game screen"></canvas><div id="standby"><canvas id="backdrop" width="160" height="80" aria-hidden="true"></canvas><div class="standby-portrait"><div class="standby-face" hidden><canvas aria-hidden="true"></canvas></div><canvas class="reaction-face" data-pose="god" width="24" height="16" aria-hidden="true" hidden></canvas><canvas class="reaction-face" data-pose="surprise" width="24" height="16" aria-hidden="true" hidden></canvas></div><span class="wordmark" role="img" aria-label="ValedooM"><span aria-hidden="true">ValedooM</span></span></div><canvas id="lcdWipe" width="160" height="80" aria-hidden="true" hidden></canvas></div>
+<footer><nav aria-label="Project links"><button type="button" class="icon" data-dialog="help" aria-haspopup="dialog" aria-label="Help" data-tip="Help" ><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-help"/></svg></button><button type="button" class="icon" data-dialog="licensesDialog" aria-haspopup="dialog" aria-label="Licenses" data-tip="LICENSES AND CREDITS"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-license"/></svg></button><a class="icon" target="_blank" rel="noopener noreferrer" data-tip="Source Code" aria-label="Source Code" href="https://github.com/flameshikari/valedoom"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-source"/></svg></a><a class="icon" target="_blank" rel="noopener noreferrer" href="https://opengp5.github.io/" aria-label="OpenGP5" data-tip="OpenGP5"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-pedal"/></svg></a></nav></footer>
+</div></div>
+</section>
+</main>
+<dialog id="licensesDialog" aria-labelledby="licensesTitle">
+  <header><h2 id="licensesTitle">Licenses and credits</h2><button class="icon" type="button" data-close aria-label="Close licenses"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button></header>
+  <div class="sheet"><!-- inline licenses --></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <header><h2 id="helpTitle">Help</h2><button class="icon" type="button" data-close aria-label="Close help"><svg aria-hidden="true" viewBox="0 0 18 18"><use href="#m-close"/></svg></button></header>
+  <div class="sheet"><!-- inline help --></div>
+</dialog>
+</div></body></html>

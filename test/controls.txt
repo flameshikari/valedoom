@@ -1,11 +1,16 @@
-# What test.sh plays through the simulator (opengp5/docs/platform/simulator.md): times in seconds.
-0.3  shot start
-0.5  para click            # adjust DRIVE
-0.6  para turn 10
-0.8  para click
-0.9  shot more-drive
-1.2  foot                  # bypass
-1.4  shot bypassed
-1.8  foot
-2.0  set Tone 1500         # as a computer sets it
-2.5  shot darker
+0.01 shot menu
+0.02 foot
+0.06 shot play
+0.10 para click
+0.30 shot start
+0.35 para down
+1.12 shot moving
+1.15 para up
+1.19 para click
+1.37 shot automap
+1.38 para click
+1.49 para turn 5
+1.68 shot turned
+1.75 foot
+1.92 shot fire
+2.35 shot idle

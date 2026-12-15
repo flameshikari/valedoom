@@ -1,0 +1,5 @@
+Nuked-SC55 by Alexey Khokholov and J.C. Moyer, GPL-2.0-or-later.
+Upstream source: https://github.com/jcmoyer/Nuked-SC55
+Emscripten distribution and bridge provenance:
+https://github.com/m21tomas/wad-nexus/tree/4d666ef24b5deb8ac731b816481fc65c18f16d9a/wad-nexus-frontend/public/sc55
+https://github.com/m21tomas/wad-nexus/blob/4d666ef24b5deb8ac731b816481fc65c18f16d9a/THIRD-PARTY-LICENSES.md

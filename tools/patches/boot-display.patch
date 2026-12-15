@@ -1,0 +1,62 @@
+--- a/main.c
++++ b/main.c
+@@ -212,25 +212,32 @@
+     for (j = 0; j < h; j++) lcd_dat(row, w * 2);
+ }
+ 
+-/* The start-up picture: OpenGP5 logo, 160 x 80, run-length encoded in the panel's colour format
+- * (boot_logo.h, made from boot_logo.png by tools/png_to_screen.py). */
++/* The boot image uses the same DEFLATE decoder as the campaign. */
++void inflate_asset(uint8_t *out, const uint8_t *source);
+ #include "boot_logo.h"
+ 
+ static void draw_logo(void)
+ {
+-    unsigned r = 0, left = boot_logo[0].count, x, y;
++    static uint8_t indices[BOOT_W * BOOT_H]; /* The panel stack is only 4 KiB. */
++    inflate_asset(indices, boot_data);
++    const unsigned left = (W - BOOT_W) / 2, top = (H - BOOT_H) / 2;
+     set_window(0, W - 1, 0, H - 1);
+-    for (y = 0; y < H; y++) {
+-        for (x = 0; x < W; x++) {
+-            uint16_t c = boot_logo[r].colour;
+-            row[2 * x] = (uint8_t)(c >> 8); row[2 * x + 1] = (uint8_t)c;
+-            if (--left == 0 && ++r < BOOT_LOGO_RUNS) left = boot_logo[r].count;
++    for (unsigned y = 0; y < H; y++) {
++        unsigned inside = y - top < BOOT_H;
++        for (unsigned x = 0; x < W; x++) {
++            uint16_t c = 0;
++            if (inside && x - left < BOOT_W)
++                c = boot_palette[indices[(y - top) * BOOT_W + x - left]];
++            row[2 * x] = c >> 8;
++            row[2 * x + 1] = c;
+         }
+         lcd_dat(row, W * 2);
+     }
+ }
+ 
+ #include "font5x7.h"
++/* Share the panel glyphs with the campaign instead of linking a second copy. */
++const uint8_t (*const gp5_menu_font)[5] = font;
+ 
+ /* text cell: 6x8 font cell at 2x = 12x16 px -> 13 columns x 5 rows on the 160x80 panel */
+ #define CW 12
+@@ -777,7 +784,8 @@
+             }
+             r = proto_feed(mbuf + i);
+             if (r == PROTO_TO_LOADER) {
+-                put_line(4, "TO LOADER", yellow, black);
++                extern void fw_loader_screen(void);
++                fw_loader_screen();
+                 /* The DSP goes quiet first (its firmware's processing paused, plain passthrough): the loader talks
+                  * to the DSP as it starts, and a busy DSP, which reads its serial port only between audio blocks,
+                  * could miss that and leave the loader waiting. Sent twice in case a busy DSP misses the first. */
+@@ -931,7 +939,7 @@
+ 
+         /* The graphic effect screen takes over once the DSP is in sync (one band per pass); until then,
+          * and for good if the sync fails, the text lines above and the USB line below stay. */
+-        if (!gfx && dsp_ctl_step == DSP_CTL_DONE) { gfx = 1; gforce = 1; clear_screen(); }
++        if (!gfx && dsp_ctl_step == DSP_CTL_DONE) { gfx = 1; gforce = 1; if (status) draw_logo(); }
+         if (gfx) {
+             static uint8_t tuner_was;                    /* the tuner (1.1) has the screen while it is shown */
+             uint8_t t = (uint8_t)gp5_tuner_shown();
