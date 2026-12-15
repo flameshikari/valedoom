@@ -15,18 +15,6 @@ import (
 	"time"
 )
 
-var nativeDesktopErr error
-var nativeDesktopRan bool
-
-// TestMain keeps AppKit's GUI probe on the process's main OS thread.
-func TestMain(m *testing.M) {
-	if os.Getenv("VALEDOOM_TEST_WEBVIEW") == "1" {
-		nativeDesktopRan = true
-		nativeDesktopErr = nativeDesktopScenario()
-	}
-	os.Exit(m.Run())
-}
-
 func nativeDesktopScenario() error {
 	if !desktopSupported() {
 		return errors.New("desktop support is disabled")
@@ -74,11 +62,11 @@ func nativeDesktopScenario() error {
 }
 
 func TestNativeDesktop(t *testing.T) {
-	if !nativeDesktopRan {
+	if os.Getenv("VALEDOOM_TEST_WEBVIEW") != "1" {
 		t.Skip("set VALEDOOM_TEST_WEBVIEW=1 to exercise the native WebView")
 	}
-	if nativeDesktopErr != nil {
-		t.Fatal(nativeDesktopErr)
+	if err := nativeDesktopScenario(); err != nil {
+		t.Fatal(err)
 	}
 }
 

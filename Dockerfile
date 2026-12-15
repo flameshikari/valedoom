@@ -73,7 +73,7 @@ RUN go mod download
 
 FROM base AS packages
 ENV PATH="/usr/local/go/bin:${PATH}" GOPATH=/go
-COPY LICENSE firmware.json ./
+COPY firmware.json ./
 COPY src/web/public/assets/images/favicon.png src/web/public/assets/images/
 COPY src/desktop/ src/desktop/
 ARG PORTABLE_TARGETS

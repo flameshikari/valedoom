@@ -5,15 +5,10 @@ package main
 import (
 	"log"
 	"os/exec"
-	"runtime"
 )
 
 func openSystemBrowser(raw string) error {
-	command := "xdg-open"
-	if runtime.GOOS == "darwin" {
-		command = "open"
-	}
-	process := exec.Command(command, raw)
+	process := exec.Command("xdg-open", raw)
 	if err := process.Start(); err != nil {
 		return err
 	}

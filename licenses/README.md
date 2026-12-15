@@ -14,6 +14,6 @@ The [project license](../LICENSE) covers original VALEDOOM code. Third-party com
 | Phosphor Icons | [MIT](Phosphor-MIT.txt) |
 | Desktop launcher and native dependencies | [Desktop notices](../src/desktop/notices/NOTICE.txt) |
 
-The Go launcher embeds its notices from its own source directory. Each desktop archive also includes them as `NOTICE.txt`.
+Each executable embeds the desktop notices. Open **Help → Desktop licenses** to read them.
 
 Tests download [Freedoom 0.13.0](https://github.com/freedoom/freedoom/releases/tag/v0.13.0) under the [BSD 3-Clause license](test/Freedoom.txt). Release builds contain no test WADs. Users supply their own WADs and ROMs.

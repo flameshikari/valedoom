@@ -1,4 +1,4 @@
-//go:build !headless && (darwin || linux)
+//go:build !headless
 
 package main
 

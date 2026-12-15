@@ -1,4 +1,4 @@
-//go:build headless || (!windows && !darwin && !linux)
+//go:build headless || (!windows && !linux)
 
 package main
 

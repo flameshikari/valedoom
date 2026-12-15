@@ -167,7 +167,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Glaze | MIT
 -----------
-Linux and macOS
+Linux
 github.com/crgimenes/glaze v0.0.86
 
 MIT License
@@ -196,7 +196,7 @@ SOFTWARE.
 
 purego | Apache 2.0
 -------------------
-Linux and macOS
+Linux
 github.com/ebitengine/purego v0.11.3
 Copyright 2022-2026 The Ebitengine Authors
 

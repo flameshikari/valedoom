@@ -8,7 +8,7 @@ usage() {
 Usage: ./src/build.sh COMMAND [OPTIONS]
 
   web [--test]            Export build/web and optionally build/web-source
-  portable [OS/ARCH ...]  Package the site and desktop apps in build/portable
+  portable [OS/ARCH ...]  Export the site ZIP and executables to build/portable
   serve                   Build and start the Compose service
   firmware SOURCE         Build build/GP-5_valedoom.bin
   test SOURCE             Run native tests and simulate the firmware
@@ -23,13 +23,18 @@ docker_build() {
     docker buildx build --platform linux/amd64 --build-arg "JS_RUNTIME=${JS_RUNTIME:-bun}" "$@" .
 }
 
-export_web() (
-    local stage
-    stage=$(mktemp -d build/.web-docker.XXXXXX)
+export_build() (
+    local stage kind=$1
+    shift
+    stage=$(mktemp -d build/.export.XXXXXX)
     trap 'rm -rf "$stage"' EXIT
-    docker_build --target site --output "type=local,dest=$stage/web"
-    if [[ ${1:-} == --test ]]; then
-        docker_build --target test-site --output "type=local,dest=$stage/web-source"
+    if [[ $kind == portable ]]; then
+        docker_build --target portable --build-arg "PORTABLE_TARGETS=$*" --output "type=local,dest=$stage/portable"
+    else
+        docker_build --target site --output "type=local,dest=$stage/web"
+        if [[ ${1:-} == --test ]]; then
+            docker_build --target test-site --output "type=local,dest=$stage/web-source"
+        fi
     fi
     for directory in "$stage"/*; do
         local dest="build/${directory##*/}"
@@ -158,8 +163,7 @@ esac
 cd "$root"
 mkdir -p build
 case "$command" in
-    web) export_web "$@" ;;
-    portable) docker_build --target portable --build-arg "PORTABLE_TARGETS=$*" --output type=local,dest=build/portable ;;
+    web|portable) export_build "$command" "$@" ;;
     serve) exec docker compose up --build -d ;;
     test-web) test_web ;;
     # level.py holds the asset lock while this command runs.

@@ -14,8 +14,8 @@ import (
 
 const product = "VALEDOOM"
 
-func resources(iconPath, release string) (*winres.ResourceSet, error) {
-	parts := regexp.MustCompile(`^v?([0-9]+)\.([0-9]+)\.([0-9]+)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$`).FindStringSubmatch(release)
+func resources(iconPath, release, arch string) (*winres.ResourceSet, error) {
+	parts := regexp.MustCompile(`^([0-9]+)\.([0-9]+)\.([0-9]+)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$`).FindStringSubmatch(release)
 	if parts == nil {
 		return nil, fmt.Errorf("invalid release version: %q", release)
 	}
@@ -51,7 +51,7 @@ func resources(iconPath, release string) (*winres.ResourceSet, error) {
 		version.FileDescription:  product,
 		version.CompanyName:      "flameshikari",
 		version.InternalName:     product,
-		version.OriginalFilename: product + ".exe",
+		version.OriginalFilename: "valedoom-windows-" + arch + ".exe",
 		version.FileVersion:      release,
 		version.ProductVersion:   release,
 		version.Comments:         "https://github.com/flameshikari/valedoom",
@@ -75,7 +75,7 @@ func generate(iconPath, release, arch, output string) error {
 	if arch != "amd64" && arch != "arm64" {
 		return fmt.Errorf("unsupported architecture: %s", arch)
 	}
-	rs, err := resources(iconPath, release)
+	rs, err := resources(iconPath, release, arch)
 	if err != nil {
 		return err
 	}

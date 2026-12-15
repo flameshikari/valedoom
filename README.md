@@ -20,7 +20,7 @@
 > [!WARNING]
 > Flashing VALEDOOM replaces the firmware on your GP-5. Read the [OpenGP5 guide](https://opengp5.github.io/docs/get-started/) and back up your presets first.
 
-1. Open [vd.hexed.pw](https://vd.hexed.pw/) in a desktop Chromium browser such as Chrome or Edge, or [download the desktop app](https://github.com/flameshikari/valedoom/releases/latest) for Windows, macOS or Linux.
+1. Open [vd.hexed.pw](https://vd.hexed.pw/) in a desktop Chromium browser such as Chrome or Edge, or [download the desktop app](https://github.com/flameshikari/valedoom/releases/latest) for Windows or Linux. On Linux, mark the downloaded file as executable.
 2. Drop in your own `DOOM.WAD` or `DOOM2.WAD`. For better-sounding music, you can drop the five Roland SC-55mkII v1.01 ROM files alongside the WAD. All episodes are selected by default. Change the selection in **Firmware → Settings** or click **Build** to try the game in the emulator.
 3. Turn down the volume and connect the GP-5 over USB. Select **Pedal → Connect** and allow MIDI access.
 4. Open **Pedal → Flash**, review the build, tick the confirmation box and click **Flash Firmware**. Keep the window open and the pedal powered and connected until the transfer finishes and the pedal restarts.

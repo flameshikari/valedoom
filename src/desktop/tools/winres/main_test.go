@@ -12,7 +12,7 @@ import (
 
 func TestWindowsResources(t *testing.T) {
 	icon := filepath.Join("..", "..", "..", "web", "public", "assets", "images", "favicon.png")
-	rs, err := resources(icon, "v1.3.0-beta.1")
+	rs, err := resources(icon, "1.3.0-beta.1", "amd64")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,7 +25,8 @@ func TestWindowsResources(t *testing.T) {
 	}
 	table := *vi.Table()[version.LangDefault]
 	if vi.FileVersion != [4]uint16{1, 3, 0, 0} || vi.ProductVersion != vi.FileVersion ||
-		table[version.ProductName] != "VALEDOOM" || table[version.FileVersion] != "v1.3.0-beta.1" {
+		table[version.ProductName] != "VALEDOOM" || table[version.FileVersion] != "1.3.0-beta.1" ||
+		table[version.OriginalFilename] != "valedoom-windows-amd64.exe" {
 		t.Fatalf("unexpected version resource: %+v", vi)
 	}
 	manifest := rs.Get(winres.RT_MANIFEST, winres.ID(1), winres.LCIDDefault)

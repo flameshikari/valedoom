@@ -1,4 +1,4 @@
-"""Bundle the same static build for the web and native system WebViews."""
+"""Export the static site as a ZIP and the desktop apps as standalone executables."""
 import argparse
 import hashlib
 import json
@@ -9,22 +9,18 @@ import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from bundle import create_bundle
-
 ROOT = Path(__file__).resolve().parents[2]
 DESKTOP = ROOT / "src/desktop"
 SITE = ROOT / "build/web"
 OUTPUT = ROOT / "build/portable"
 ICON = ROOT / "src/web/public/assets/images/favicon.png"
-TARGETS = [f"{os_name}/{arch}" for os_name in ("windows", "linux", "darwin") for arch in ("amd64", "arm64")]
+TARGETS = [f"{system}/{arch}" for system in ("windows", "linux") for arch in ("amd64", "arm64")]
 
 
-def archive(folder, path):
-    with ZipFile(path, "w", ZIP_DEFLATED) as out:
-        for file in sorted(folder.rglob("*")):
-            if file.is_file():
-                out.write(file, file.relative_to(folder))
-    return f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n"
+def checksum(path):
+    with path.open("rb") as file:
+        digest = hashlib.file_digest(file, "sha256").hexdigest()
+    return f"{digest}  {path.name}\n"
 
 
 def verify_site():
@@ -61,29 +57,26 @@ def package(targets):
         shutil.copytree(DESKTOP / "notices", src / "notices")
         shutil.copytree(SITE, src / "public")
         shutil.copy(DESKTOP / "public/desktop.js", src / "public")
-        checksums = archive(SITE, stage / "VALEDOOM-web.zip")
+        web = stage / "valedoom-web.zip"
+        with ZipFile(web, "w", ZIP_DEFLATED) as out:
+            for file in sorted(SITE.rglob("*")):
+                if file.is_file():
+                    out.write(file, file.relative_to(SITE))
+        checksums = checksum(web)
         for target in targets:
             system, arch = target.split("/")
-            label = "VALEDOOM-" + target.replace("/", "-")
-            folder = stage / label
-            folder.mkdir()
-            binary = folder / "VALEDOOM"
+            binary = stage / f"valedoom-{system}-{arch}"
             flags = f"-s -w -X main.version={version}"
             if system == "windows":
                 binary = binary.with_suffix(".exe")
                 flags += " -H=windowsgui"
                 subprocess.run(["go", "run", "./tools/winres", ICON, version, arch,
                                 src / f"rsrc_windows_{arch}.syso"], cwd=DESKTOP, check=True)
-            print(f"Building {label} {version}", flush=True)
+            print(f"Building {binary.name} {version}", flush=True)
             subprocess.run(["go", "build", "-mod=readonly", "-trimpath", "-buildvcs=false",
                             "-ldflags", flags, "-o", binary, "."], cwd=src, check=True,
                            env=dict(os.environ, GOOS=system, GOARCH=arch, CGO_ENABLED="0"))
-            if system == "darwin":
-                create_bundle(binary, ICON, version, folder / "VALEDOOM.app")
-                binary.unlink()
-            shutil.copy(ROOT / "LICENSE", folder / "LICENSE.txt")
-            shutil.copy(src / "notices/NOTICE.txt", folder)
-            checksums += archive(folder, stage / (label + ".zip"))
+            checksums += checksum(binary)
         (stage / "SHA256SUMS").write_text(checksums)
         for file in stage.iterdir():
             if file.is_file():

@@ -24,8 +24,8 @@ jobs:
         id: manifest
         run: |
           version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' firmware.json)
-          if git show-ref --verify --quiet "refs/tags/v$version"; then
-            echo "::error::Tag v$version already exists. Update firmware.json before publishing."
+          if git show-ref --verify --quiet "refs/tags/$version"; then
+            echo "::error::Tag $version already exists. Update firmware.json before publishing."
             exit 1
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -50,14 +50,17 @@ jobs:
           ./src/build.sh test --freedoom
           node --test test/fx-live.mjs
           ./src/build.sh firmware --freedoom
-      - name: Build the site and six desktop apps
+      - name: Build the site and standalone Windows and Linux apps
         run: |
           ./src/build.sh portable
           (cd build/portable && sha256sum -c SHA256SUMS)
-          unzip -q build/portable/VALEDOOM-web.zip -d build/web
+          for arch in amd64 arm64; do
+            test -x "build/portable/valedoom-linux-$arch"
+            test -s "build/portable/valedoom-windows-$arch.exe"
+          done
+          test "$(build/portable/valedoom-linux-amd64 --version)" = "VALEDOOM $(jq -r .version firmware.json)"
+          unzip -q build/portable/valedoom-web.zip -d build/web
           docker buildx build --platform linux/amd64 --target test-site --output type=local,dest=build/web-source .
-          unzip -q build/portable/VALEDOOM-linux-amd64.zip -d build/smoke
-          test "$(build/smoke/VALEDOOM --version)" = "VALEDOOM $(jq -r .version firmware.json)"
       - name: Test the packaged site
         run: |
           (cd src/web && bun install --frozen-lockfile --ignore-scripts)
@@ -69,7 +72,7 @@ jobs:
         with:
           name: release
           path: |
-            build/portable/VALEDOOM-*.zip
+            build/portable/valedoom-*
             build/portable/SHA256SUMS
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
@@ -92,8 +95,8 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           (cd release && sha256sum -c SHA256SUMS)
-          gh release create "v$VERSION" release/VALEDOOM-*.zip release/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --title "VALEDOOM $VERSION" --generate-notes
+          gh release create "$VERSION" release/valedoom-* release/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
 
   deploy:
     needs: release
