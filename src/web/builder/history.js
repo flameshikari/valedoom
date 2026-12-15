@@ -1,5 +1,6 @@
 import {buildLabels, mapTitle} from "./campaign.js";
 import {engineManifest, loadFirmware} from "./engine.js";
+import {defaultBootEntry} from "./image.js";
 import {parseMeta} from "../vendor/catalog.js";
 const panel = document.querySelector("#buildHistory");
 const list = document.querySelector("#historyEntries");
@@ -151,7 +152,7 @@ export async function trackCacheKey(blob, synth, roms) {
 export const cachedTrack = key => transaction("readonly", store => store.get(key), "tracks");
 export const saveTrack = (key, wav) => transaction("readwrite", store => store.put(wav, key), "tracks");
 
-async function buildKey({file, maps, startMap, musicMode, fullSoundtrack, roms, bootEntry = "pedal"}) {
+async function buildKey({file, maps, startMap, musicMode, fullSoundtrack, roms, bootEntry = defaultBootEntry}) {
   const [{builderHash}, wad, romHashes] = await Promise.all([engineManifest(), hashFile(file), Promise.all((roms || []).map(hashFile))]);
   if (!builderHash) throw Error("Missing builder version");
   const config = [builderHash, wad, file.name.toUpperCase(), maps, startMap, musicMode, fullSoundtrack, romHashes.sort(), bootEntry];

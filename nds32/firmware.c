@@ -291,7 +291,7 @@ static const struct { const char *name; int first, count; } option_groups[] = {
     {"GAMEPLAY", OPT_GOD, 3}, {"JUKEBOX", OPT_MUSIC, 4}, {"PEDAL", OPT_BOOT, 1},
     {"CONTROLS", OPTION_COUNT, CONTROL_COUNT + 1}, {"RESET", OPTION_COUNT, 0}
 };
-/* Inverted defaults keep older VDF1 records booting into EFFECTS with a hitmarker. */
+/* Keep the VDF1 encoding: zero boot bits still mean GUITAR FX. */
 enum { GOD = 1, NO_MARKER = 2, EVERYWHERE = 4, AUTO_NEXT = 8, SHUFFLE = 16,
        BOOT_MENU = 32, NO_REPEAT = 64, BOOT_TUNER = 128, BOOT_MASK = BOOT_MENU | BOOT_TUNER };
 /* Preserve existing difficulty codes in VDF1 and USB backups. */
@@ -334,6 +334,7 @@ static unsigned fx_preset;
    A matching tag lets subsequent changes in Options override the build default. */
 static unsigned boot_tag;
 #define SETTINGS_OWNER 0x56444631u
+static const uint32_t default_settings = FX_CRUNCH | (BOOT_MENU << 16);
 static uint32_t saved_settings;
 enum { BYPASS_FLAG = 16 };
 static const uint16_t gate_levels[] = {15, 30, 60, 90, 120, 180, 240, 480};
@@ -362,7 +363,7 @@ static void apply_settings(uint32_t s)
 static void settings_load(void)
 {
     if (gp5_store_load(SETTINGS_OWNER, &saved_settings, sizeof saved_settings) != sizeof saved_settings ||
-        !valid_settings(saved_settings)) saved_settings = FX_CRUNCH;
+        !valid_settings(saved_settings)) saved_settings = default_settings;
     boot_tag = 0;
 #ifdef CAMPAIGN
     /* Last byte of the erased gap before the campaign. Native builds leave it at FF. */
@@ -744,8 +745,7 @@ static void load_data(void)
 static int reset_data(void)
 {
     static const uint32_t empty[ST_COUNT];
-    static const uint32_t defaults = FX_CRUNCH;
-    if (gp5_store_save(SETTINGS_OWNER, &defaults, sizeof defaults) ||
+    if (gp5_store_save(SETTINGS_OWNER, &default_settings, sizeof default_settings) ||
         gp5_store_save(CONTROLS_OWNER, default_notes, sizeof default_notes) ||
         gp5_store_save(STATS_OWNER, empty, sizeof empty) ||
         gp5_store_save(0x56445031u, empty, ENTRY_SIZE) ||

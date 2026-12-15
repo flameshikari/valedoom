@@ -425,7 +425,7 @@ static void check_options(void)
 {
     settings_size = 0;
     fw_init();
-    toggle_menu();
+    assert(menu && !fx_menu && !tuner_active() && selected_map == MAIN_PLAY && options == BOOT_MENU);
     fw_para_turn(MAIN_OPTIONS);
     fw_para_down();
     assert(list_count() == 5 && !strcmp(menu_item(0), "GAMEPLAY"));
@@ -469,7 +469,10 @@ static void check_options(void)
     assert(selected_map == 1);
     fw_para_turn(1);
     fw_para_down();
-    assert(list_count() == 1 && !strcmp(menu_item(0), "BOOT ENTRY:GUITAR FX"));
+    assert(list_count() == 1 && !strcmp(menu_item(0), "BOOT ENTRY:MAIN MENU"));
+    fw_para_down();
+    fw_para_down();
+    assert(!strcmp(menu_item(0), "BOOT ENTRY:GUITAR FX"));
     fw_para_down();
     fw_init();
     assert(!fx_menu && menu && selected_map == MAIN_PLAY);
@@ -574,6 +577,8 @@ static void check_settings(void)
 {
     settings_size = settings_writes = 0;
     fw_init();
+    options &= ~BOOT_MASK;
+    enter_effects();
     assert(effects_setting() == FX_CRUNCH);
     fw_para_down();
     fw_para_turn(1);
@@ -588,13 +593,14 @@ static void check_settings(void)
     assert(settings_writes == 2);
     fw_para_turn(MAIN_GUITAR);
     fw_para_down();
-    settings |= (7u << 8) | 8; /* Older VDF1 records may have a tone byte. */
+    settings |= 8;
+    if (!boot_tag) settings |= 7u << 8; /* Older VDF1 records may have a tone byte. */
     fw_init();
     assert(fx_menu && fx_preset == FX_SUB && fx_bypass);
     assert(!(current_settings() & 0xff08));
     settings = 0xffffffffu;
     fw_init();
-    assert(effects_setting() == FX_CRUNCH);
+    assert(effects_setting() == FX_CRUNCH && options == BOOT_MENU);
     settings_size = 0;
 }
 
@@ -613,6 +619,7 @@ static void check_play_icon(int y, int color)
 static void check_hits_and_doors(void)
 {
     fw_init();
+    enter_effects();
     assert(led == FOOTSWITCH_IDLE);
     fw_tick();
     now += 800;
@@ -927,7 +934,7 @@ static void check_stats_transfer(void)
     now += 2000;
     assert(!fw_param_set(SETTINGS_APPLY, FX_SUB));
     assert(fw_param_set(SETTINGS_EXPECT, preset));
-    assert(fw_param_set(SETTINGS_APPLY, FX_SUB) && settings == FX_SUB);
+    assert(fw_param_set(SETTINGS_APPLY, FX_SUB) && settings == (FX_SUB | boot_tag));
     stats[0] = 12;
     assert(!fw_param_set(DATA_RESET, stats_hash(stats) ^ 1));
     menu = 0;
@@ -937,7 +944,7 @@ static void check_stats_transfer(void)
     assert(!fw_param_set(DATA_RESET, stats_hash(stats)) && stats[0] == 12);
     fail_store = 0;
     assert(fw_param_set(DATA_RESET, stats_hash(stats)));
-    assert(!stats[0] && fx_preset == FX_CRUNCH && resume_map < 0);
+    assert(!stats[0] && fx_preset == FX_CRUNCH && options == BOOT_MENU && resume_map < 0);
     options_menu = OPTIONS_ROOT;
     selected_map = list_count() - 1;
     stats[1] = 17;

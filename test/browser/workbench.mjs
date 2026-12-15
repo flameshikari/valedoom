@@ -87,7 +87,7 @@ try {
     assert.match(await page.locator('#previewState').textContent(), /Ready|Paused/);
     await page.keyboard.press('Escape');
     await page.locator('#openHistory').focus();
-    await page.keyboard.press('Tab'); // Leave EFFECTS for the main menu.
+    await page.keyboard.press('Tab'); // The emulator handles Back even when a page button has focus.
     for (const key of ['w', 'a', 's', 'd', 'ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight']) await page.keyboard.press(key);
     assert.match(await page.locator('#previewState').textContent(), /Playing/);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'screen');

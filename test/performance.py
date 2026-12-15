@@ -38,13 +38,16 @@ with wave.open(str(base / "dry.wav"), "wb") as w:
     w.setparams((1, 2, rate, 0, "NONE", ""))
     w.writeframes(signal)
 script = base / "controls.txt"
-script.write_text("""0.02 para click
-0.05 para turn 2
-0.10 para click
+script.write_text("""0.01 para turn 3
+0.02 para click
+0.03 para turn 1
+0.04 para click
+0.06 para click
+0.09 para turn 2
+0.14 para click
 0.60 shot foundry
 4.20 foot
-4.25 para turn 3
-4.30 para click
+4.30 para turn -1
 4.35 shot guitar
 4.40 para click
 4.95 shot tuner

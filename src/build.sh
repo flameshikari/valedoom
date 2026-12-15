@@ -30,11 +30,10 @@ export_build() (
     trap 'rm -rf "$stage"' EXIT
     if [[ $kind == portable ]]; then
         docker_build --target portable --build-arg "PORTABLE_TARGETS=$*" --output "type=local,dest=$stage/portable"
+    elif [[ ${1:-} == --test ]]; then
+        docker_build --target test-site --output "type=local,dest=$stage"
     else
         docker_build --target site --output "type=local,dest=$stage/web"
-        if [[ ${1:-} == --test ]]; then
-            docker_build --target test-site --output "type=local,dest=$stage/web-source"
-        fi
     fi
     for directory in "$stage"/*; do
         local dest="build/${directory##*/}"
@@ -123,29 +122,41 @@ PY
 )
 
 test_web() (
+    local server bundle_server gameplay music status=0
     unzip -qo build/wads/freedoom.zip '*/freedoom?.wad' -d build/browser-fixtures
     wads=build/browser-fixtures/freedoom-0.13.0
     url=http://127.0.0.1:8261/
+    bundle_url=http://127.0.0.1:8262/
     python3 -m http.server 8261 --bind 127.0.0.1 --directory build/web-source >build/web-server.log 2>&1 &
     server=$!
-    trap 'kill "$server" 2>/dev/null || true' EXIT
-    curl --retry 5 --retry-connrefused -fsS "$url" >/dev/null
-    node test/browser/workbench.mjs "$url" "$wads"/freedoom?.wad
-    image=build/browser-test-0.bin
-    for suite in stats flash vanilla capture; do
-        node "test/browser/$suite.mjs" "$url" "$image"
-    done
-    node test/browser/cache.mjs "$url" "$wads/freedoom1.wad"
-    node test/browser/music.mjs "$url" "$wads/freedoom1.wad"
-    node test/fx-preview.mjs "$image"
-    node test/guitar-loops.mjs
-    node test/module-audio.mjs
-    node test/mic-preview.mjs "$url" "$wads/freedoom1.wad"
     python3 -m http.server 8262 --bind 127.0.0.1 --directory build/web >build/bundle-server.log 2>&1 &
     bundle_server=$!
     trap 'kill "$server" "$bundle_server" 2>/dev/null || true' EXIT
-    curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8262/ >/dev/null
-    node test/browser/bundle.mjs http://127.0.0.1:8262/ "$wads/freedoom1.wad"
+    curl --retry 5 --retry-connrefused -fsS "$url" >/dev/null
+    curl --retry 5 --retry-connrefused -fsS "$bundle_url" >/dev/null
+
+    # Only the first group depends on the image written by workbench.mjs.
+    (
+        node test/browser/workbench.mjs "$url" "$wads"/freedoom?.wad
+        image=build/browser-test-0.bin
+        for suite in stats flash vanilla capture; do
+            node "test/browser/$suite.mjs" "$url" "$image"
+        done
+        node test/fx-preview.mjs "$image"
+        node test/guitar-loops.mjs
+        node test/module-audio.mjs
+        node test/browser/bundle.mjs "$bundle_url" "$wads/freedoom1.wad"
+    ) &
+    gameplay=$!
+    (
+        node test/browser/cache.mjs "$url" "$wads/freedoom1.wad"
+        node test/browser/music.mjs "$url" "$wads/freedoom1.wad"
+        node test/mic-preview.mjs "$url" "$wads/freedoom1.wad"
+    ) &
+    music=$!
+    wait "$gameplay" || status=$?
+    wait "$music" || status=$?
+    return "$status"
 )
 
 command=${1:-help}

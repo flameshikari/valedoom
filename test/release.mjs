@@ -59,17 +59,20 @@ const {buildImage, inspectCampaign} = await import("../build/web-source/builder/
 const manifest = JSON.parse(read("build/web-source/engine.json"));
 const dsp = byType.get(SECTIONS.dsp);
 const wasm = await WebAssembly.compile(read("build/web-source/preview.wasm"));
-for (const [bootEntry, expected] of [["pedal", "menu"], ["fx", "fx"], ["menu", "menu"], ["tuner", "tuner"]]) {
+for (const settings of [{}, {bootEntry:"unknown"}]) {
+  assert.equal(describe(parseSettings(settings)).bootEntry, "Main Menu");
+}
+for (const [bootEntry, expected] of [[undefined, "menu"], ["pedal", "fx"], ["fx", "fx"], ["menu", "menu"], ["tuner", "tuner"]]) {
   const bytes = buildImage(engine, dsp, app.subarray(manifest.assetOffset), manifest.assetOffset, bootEntry);
   const campaign = inspectCampaign(bytes, {manifest, sections:[engine, dsp]});
-  assert.equal(campaign.options.bootEntry, bootEntry);
+  assert.equal(campaign.options.bootEntry, bootEntry ?? "menu");
   const rebuilt = new Map(inspect(bytes).sections).get(SECTIONS.app);
   assert.equal(rebuilt.length, app.length);
   const {exports: game} = await WebAssembly.instantiate(wasm);
   const memory = new Uint8Array(game.memory.buffer);
   memory.set(rebuilt, 0x10000);
-  // A pre-existing main menu preference must only win in Pedal Setting mode.
-  memory.set([1, 0, bootEntry === "menu" ? 0 : 32, 0], game.store_restore(0x56444631, 4));
+  // Only Pedal Setting should honor an existing FX preference in an untagged record.
+  memory.set([1, 0, bootEntry === "fx" || bootEntry === "tuner" ? 32 : 0, 0], game.store_restore(0x56444631, 4));
   game.fw_init();
   const actual = game.tuner_active() ? "tuner" : game.guitar_tools_active() ? "fx" : "menu";
   assert.equal(actual, expected, bootEntry);

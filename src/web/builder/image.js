@@ -1,13 +1,14 @@
 import { inspect, storedCrc } from '../vendor/gp5flash.js';
 
 export const containerBytes = 0x38 + 2 * 16;
+export const defaultBootEntry = "menu";
 
 // The last padding byte before the campaign is read by settings_load().
 // FF leaves the pedal's own startup preference untouched.
 const bootTags = new Map([["pedal", 0xff], ["fx", 0xa0], ["menu", 0xa1], ["tuner", 0xa2]]);
 
 // OpenGP5 HTFW container, ordered as in gp5tool.make_image().
-export function buildImage(engine, dsp, assets, assetOffset, bootEntry = "pedal") {
+export function buildImage(engine, dsp, assets, assetOffset, bootEntry = defaultBootEntry) {
   if (!Number.isSafeInteger(assetOffset) || assetOffset <= engine.length ||
       assetOffset + assets.length > 0x13f000 - 0x10000) {
     throw new Error('Image exceeds the GP-5 flash limit.');

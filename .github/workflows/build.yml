@@ -1,4 +1,4 @@
-name: Release VALEDOOM
+name: Release
 
 on: workflow_dispatch
 
@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   build:
+    name: Build
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.manifest.outputs.version }}
@@ -35,6 +36,19 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.4
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        with:
+          go-version-file: src/desktop/go.mod
+          cache: true
+          cache-dependency-path: src/desktop/go.sum
+      - name: Cache test dependencies
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.bun/install/cache
+            ~/.cache/ms-playwright
+            build/wads/freedoom.zip
+          key: tests-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/web/bun.lock', 'src/web/package.json', 'tools/level.py') }}
       - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: opengp5/fw-build
@@ -44,27 +58,41 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libc6-i386
           opengp5/release/setup-toolchain.sh
-      - name: Test both Freedoom phases and build a test image
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - name: Build the site and browser fixtures
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          context: .
+          target: test-site
+          platforms: linux/amd64
+          outputs: type=local,dest=build
+          cache-from: type=gha,scope=valedoom-web
+          cache-to: type=gha,scope=valedoom-web,mode=max,ignore-error=true
+      - name: Build Windows and Linux apps alongside firmware tests
         run: |
+          python3 src/desktop/package.py &
+          packages=$!
           ./src/build.sh test --freedoom 2
           ./src/build.sh test --freedoom
           node --test test/fx-live.mjs
           ./src/build.sh firmware --freedoom
-      - name: Build the site and standalone Windows and Linux apps
+          wait "$packages"
+      - name: Verify release files
         run: |
-          ./src/build.sh portable
           (cd build/portable && sha256sum -c SHA256SUMS)
           for arch in amd64 arm64; do
             test -x "build/portable/valedoom-linux-$arch"
             test -s "build/portable/valedoom-windows-$arch.exe"
           done
           test "$(build/portable/valedoom-linux-amd64 --version)" = "VALEDOOM $(jq -r .version firmware.json)"
-          unzip -q build/portable/valedoom-web.zip -d build/web
-          docker buildx build --platform linux/amd64 --target test-site --output type=local,dest=build/web-source .
+          unzip -q build/portable/valedoom-web.zip -d build/packaged-web
+          diff -qr build/web build/packaged-web
       - name: Test the packaged site
         run: |
           (cd src/web && bun install --frozen-lockfile --ignore-scripts)
-          src/web/node_modules/.bin/playwright install --with-deps chromium
+          src/web/node_modules/.bin/playwright install --with-deps --only-shell chromium
           node --test opengp5/docs/flasher/test/*.test.mjs
           node test/release.mjs
           ./src/build.sh test-web
@@ -80,6 +108,7 @@ jobs:
           path: build/web
 
   release:
+    name: Release
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -99,6 +128,7 @@ jobs:
             --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
 
   deploy:
+    name: Deploy
     needs: release
     runs-on: ubuntu-24.04
     permissions:

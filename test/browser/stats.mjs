@@ -192,7 +192,8 @@ if(process.argv[3]){
     const stats=Array(60).fill(0)
     stats[0]=33
     localStorage.setItem('valedoom-pref-stats-VDS1',JSON.stringify(stats))
-    localStorage.setItem('valedoom-pref-settings-VDF1','[4,0,0,0]')
+    // FX was selected on this emulator after a Main Menu build was loaded.
+    localStorage.setItem('valedoom-pref-settings-VDF1',JSON.stringify([4,0xa1,0,0]))
   })
   await p.locator('#file').setInputFiles(process.argv[3])
   await p.waitForSelector('#paraDial:enabled')

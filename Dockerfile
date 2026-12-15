@@ -60,11 +60,12 @@ RUN --mount=from=web-deps,source=/deps/node_modules,target=/src/src/web/node_mod
     --mount=from=web-deps,source=/usr/local/bin,target=/usr/local/bin \
     python3 tools/build_web.py --reuse-engine --runtime "$JS_RUNTIME"
 
-FROM scratch AS test-site
-COPY --from=builder /src/build/web-source/ /
-
 FROM scratch AS site
 COPY --from=builder /src/build/web/ /
+
+FROM scratch AS test-site
+COPY --from=site / /web/
+COPY --from=builder /src/build/web-source/ /web-source/
 
 FROM golang:1.27.4-bookworm AS go-tools
 WORKDIR /src/src/desktop

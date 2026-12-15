@@ -60,7 +60,7 @@ export function describe({settings, controls, hasGate = true}) {
 export function parseSettings(data) {
   if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
   const index = (list, value) => Math.max(0, list.indexOf(value));
-  let options = [0, 32, 128][index(boot, data.bootEntry)];
+  let options = [0, 32, 128][boot.indexOf(data.bootEntry)] ?? 32;
   if (data.hitMarker === false) options |= 2;
   for (const [name, mask] of Object.entries(flags)) if (data[name] === true) options |= mask;
   if (data.repeat === "Never") options |= 64;

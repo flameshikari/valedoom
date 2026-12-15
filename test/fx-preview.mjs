@@ -10,6 +10,11 @@ const memory = new Uint8Array(game.memory.buffer);
 memory.set(app, 0x10000);
 const foot = device => { device.fw_foot_down(); device.fw_foot_up(); };
 game.fw_init();
+assert(game.preview_in_menu() && !game.guitar_tools_active());
+game.preview_turn(3);
+game.preview_confirm(); // GUITAR
+game.preview_turn(1);
+game.preview_confirm(); // EFFECTS
 const frame = (reducedMotion = 1, connected = false) => {
   const ptr = game.frame(reducedMotion, connected);
   return memory.slice(ptr, ptr + 160 * 80 * 2);
@@ -53,7 +58,9 @@ game.preview_turn(1);
 assert.deepEqual(frame(), effect);
 pluck();
 game.preview_pitch(45, 111 * 16, 96, 1); // Held pitch bend
-foot(game); // Startup EFFECTS returns directly to PLAY.
+foot(game); // GUITAR
+foot(game); // MAIN MENU
+game.preview_turn(-3);
 const statsOwner = 0x56445331; // VDS1
 assert.equal(game.store_take(statsOwner), 60);
 assert.equal(new DataView(game.memory.buffer).getUint32(game.store_ptr(statsOwner), true), attacks, "held pluck counted once");
@@ -195,7 +202,6 @@ const audible = () => {
   assert.fail("Expected music");
 };
 pedal.fw_init();
-back();
 silent();
 select(2); // browse MUSIC
 silent();

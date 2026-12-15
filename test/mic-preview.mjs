@@ -65,6 +65,9 @@ try {
   await page.locator("#file").setInputFiles({name, mimeType:"application/octet-stream", buffer:await readFile(wad)});
   await page.locator("#drop.loaded").waitFor();
   await selectRoms(page);
+  await click("openSettings");
+  await page.locator("#bootEntry").selectOption("fx");
+  await key("Escape");
   await click("buildCampaign");
   await page.waitForFunction(() => !document.querySelector("#screenshot").disabled ||
     document.querySelector("#buildStatus").classList.contains("error"), null, {timeout:120000});

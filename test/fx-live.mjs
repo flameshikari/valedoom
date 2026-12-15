@@ -35,7 +35,12 @@ test("EFFECTS switches presets, bypasses both processors and restores saved choi
   writeFileSync(input, wave);
 
   function play(seconds, events) {
-    writeFileSync(controls, events);
+    writeFileSync(controls, `
+      0.01 para turn 3
+      0.02 para click
+      0.03 para turn 1
+      0.04 para click
+    ` + events);
     execFileSync("python3", ["-B", simulator, root, "--check", "--script", controls, "--in", input,
       "--seconds", String(seconds), "--out", output, "--shots", join(temp, "shots"),
       "--store", join(temp, "settings")],

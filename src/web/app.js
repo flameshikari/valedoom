@@ -2,7 +2,7 @@ import {workerUrl, asset} from "./runtime.js";
 import {installStats} from "./pedal/stats.js";
 import {romsReady, selectedRoms, dropRoms} from "./audio/synthesizers.js";
 import {musicPicker, preference, remember} from "./ui/preferences.js";
-import {inspectCampaign} from "./builder/image.js";
+import {defaultBootEntry, inspectCampaign} from "./builder/image.js";
 import {loadFirmware} from "./builder/engine.js";
 import {setAction, scheduleDiskIntro, droppedFiles, enablePanelLinks} from "./ui/panels.js";
 import {partitionMeter, historyReady, resetWorkbenchStorage, onClearHistory, lookupSize, preferencesStore, cacheWad, cachedWadNames, loadCachedWad, saveBuild, setCurrentBuild, setHistoryLocked, lookupBuild, onRestoreBuild, sameWad, hashFile, rememberBuild, latestBuild} from "./builder/history.js";
@@ -182,7 +182,8 @@ function configureCampaign(file, found, savedBuild) {
   }
   el("mapOptions").hidden = false;
 
-  el("bootEntry").value = preference("bootEntry", savedBuild?.options?.bootEntry ?? "pedal");
+  el("bootEntry").value = preference("bootEntry", savedBuild?.options?.bootEntry ?? defaultBootEntry);
+  if (!el("bootEntry").value) el("bootEntry").value = defaultBootEntry;
   updateJukeboxOption(savedBuild?.options?.fullSoundtrack);
   music.restore(savedBuild?.options?.musicMode ?? (selectedRoms.length ? "compact" : "generaluser"));
 }
@@ -238,7 +239,7 @@ function buildOptions() {
 }
 
 // Changing the next build's settings does not replace the running instance.
-function settingsKey({maps, musicMode, fullSoundtrack, bootEntry = "pedal"}) {
+function settingsKey({maps, musicMode, fullSoundtrack, bootEntry = defaultBootEntry}) {
   return JSON.stringify([maps, musicMode, Boolean(fullSoundtrack), bootEntry]);
 }
 function matchesImage() {
@@ -368,7 +369,7 @@ async function restoreHistoryImage(build, keepSettings = false) {
   if (options && !keepSettings) {
     remember("maps-" + name, options.maps);
     remember("fullSoundtrack", options.fullSoundtrack);
-    remember("bootEntry", options.bootEntry ?? "pedal");
+    remember("bootEntry", options.bootEntry ?? defaultBootEntry);
     remember("musicEngine", options.musicMode === "compact" ? "sc55" : options.musicMode);
   }
   if (file) {

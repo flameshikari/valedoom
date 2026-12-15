@@ -54,7 +54,7 @@ try {
   };
   await page.locator("#openSettings").click();
   const boot = page.locator("#bootEntry");
-  assert.equal(await boot.inputValue(), "pedal");
+  assert.equal(await boot.inputValue(), "menu");
   const budget = page.locator("#flashBudget");
   const height = await page.locator("#settings").evaluate(el => el.offsetHeight);
   const firstSize = await measured();
@@ -144,6 +144,7 @@ try {
   await page.locator("#openSettings").click();
   assert(await episodes.first().isChecked());
   assert.equal(await page.locator("#chapters input:checked").count(), 1);
+  assert.equal(await boot.inputValue(), "tuner");
   assert.equal(await measured(), firstSize);
   assert.equal(measurements, 1, "Reload should use the saved measurement");
   await page.locator("#fullSoundtrack").click();

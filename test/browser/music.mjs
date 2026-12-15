@@ -181,9 +181,8 @@ try {
       const fw = instance.exports;
       new Uint8Array(fw.memory.buffer, 0x10000, app.length).set(app);
       fw.fw_init();
-      fw.fw_foot_down();
-      fw.fw_foot_up();
-      fw.preview_confirm(); // EFFECTS → main menu → PLAY
+      if (fw.guitar_tools_active()) throw Error("Expected to start in the main menu");
+      fw.preview_confirm(); // MAIN MENU → RESUME
       const audio = [];
       for (let i = 0; i < 32; i++) audio.push(...new Int16Array(fw.memory.buffer, fw.sound_chunk(), 512));
       return audio;
